@@ -6,6 +6,7 @@ namespace ArenaDemo
     {
         public float speed = 20f;
         private Rigidbody2D rb;
+        public float damage = 5f;
 
         private void Awake()
         {
@@ -26,9 +27,21 @@ namespace ArenaDemo
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.CompareTag("Wall") || other.CompareTag("Enemy"))
+            if (other.gameObject.layer == LayerMask.NameToLayer("ArenaSolid") || other.CompareTag("Enemy"))
             {
                 // 回收子弹
+                // 如果撞到的是敌人
+                if (other.CompareTag("Enemy")) // 记得给你的怪物Prefab打上 "Enemy" 标签
+                {
+                    // 获取怪物身上的脚本，调用扣血方法
+                    Debug.Log("zaochengshanghai ");
+                    ArenaEnemy enemy = other.GetComponent<ArenaEnemy>();
+                    if (enemy != null)
+                    {
+                        enemy.TakeDamage(damage); // 造成伤害
+                    }
+                }
+
                 ObjectPoolManager.Instance.Return(gameObject);
             }
         }
