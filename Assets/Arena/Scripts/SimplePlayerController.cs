@@ -1,3 +1,4 @@
+using System;
 using ArenaDemo;
 using UnityEngine;
 
@@ -10,10 +11,18 @@ public class SimplePlayerController : MonoBehaviour
 
     private float nextFireTime = 0f;
     private Camera mainCamera;      // 用于让子弹朝向鼠标
+    [Header("玩家属性")]
+    public float maxHealth = 100f;
+    private float currentHealth;
+    public event Action<float, float> OnHealthChanged;
+
 
     void Start()
     {
         mainCamera = Camera.main;
+        currentHealth = maxHealth;
+        // 游戏开始时，把初始血量通知给 UI
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
     }
 
     void Update()
@@ -46,4 +55,20 @@ public class SimplePlayerController : MonoBehaviour
             bulletRotation // 这里改成了计算好的角度
         );
     }
+    public void TakeDamage(float damage)
+    {
+        if (currentHealth <= 0) return;
+
+        currentHealth -= damage;
+        currentHealth = Mathf.Max(0, currentHealth); // 防止血量变成负数
+
+        // 广播事件（告诉所有监听者，血量变了）
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
+
+        if (currentHealth <= 0)
+        {
+            //Die();
+        }
+    }
+
 }

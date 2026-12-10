@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 namespace ArenaDemo
 {
@@ -6,27 +6,27 @@ namespace ArenaDemo
     {
         public enum EnemyType { Melee, Ranged }
 
-        [Header("»ù´¡ÊôĞÔ")]
+        [Header("åŸºç¡€å±æ€§")]
         public EnemyType enemyType;
         public float maxHealth = 10f;
         public float moveSpeed = 3f;
 
-        [Header("¹¥»÷ÅäÖÃ")]
+        [Header("æ”»å‡»é…ç½®")]
         public float meleeDamage = 10f;
         public float enemyAttackCooldown = 1.5f;
         public float rangedAttackDistance = 8f;
-        public GameObject enemyBulletPrefab; // Ô¶³Ì¹ÖÓÃµÄ×Óµ¯
+        public GameObject enemyBulletPrefab; // è¿œç¨‹æ€ªç”¨çš„å­å¼¹
 
-        [Header("ÒıÓÃÅäÖÃ")]
-        public LayerMask solidMask; // Ç½µÄ²ã
-        public Transform playerTransform; // ¿ÉÒÔÔÚÉú³ÉÊ±Ö±½Ó¸³Öµ£¬Ò²¿ÉÒÔÔÚOnEnableÀïÕÒ
+        [Header("å¼•ç”¨é…ç½®")]
+        public LayerMask solidMask; // å¢™çš„å±‚
+        public Transform playerTransform; // å¯ä»¥åœ¨ç”Ÿæˆæ—¶ç›´æ¥èµ‹å€¼ï¼Œä¹Ÿå¯ä»¥åœ¨OnEnableé‡Œæ‰¾
 
         private float currentHealth;
         private float nextAttackTime = 0f;
         private Rigidbody2D rb;
         private Animator animator;
 
-        // ÉÁ°×Ïà¹Ø
+        // é—ªç™½ç›¸å…³
         private SpriteRenderer[] allRenderers;
         private Color[] originalColors;
         private float flashTimer = 0f;
@@ -59,7 +59,7 @@ namespace ArenaDemo
             if (currentHealth <= 0) return;
             currentHealth -= damage;
 
-            // ÉÁºì
+            // é—ªçº¢
             flashTimer = 0.1f;
             SetColor(Color.red);
 
@@ -68,21 +68,21 @@ namespace ArenaDemo
 
         private void Update()
         {
-            // 1. ´¦ÀíÊÜ»÷ÉÁ°×
+            // 1. å¤„ç†å—å‡»é—ªç™½
             if (flashTimer > 0)
             {
                 flashTimer -= Time.deltaTime;
                 if (flashTimer <= 0) RestoreColors();
             }
 
-            // 2. Èç¹ûÓÎÏ·½áÊø¡¢Íæ¼ÒÎª¿Õ¡¢»òÕß×Ô¼ºËÀÁË£¬Í£Ö¹ AI
+            // 2. å¦‚æœæ¸¸æˆç»“æŸã€ç©å®¶ä¸ºç©ºã€æˆ–è€…è‡ªå·±æ­»äº†ï¼Œåœæ­¢ AI
             //if (GameManager.Instance != null && GameManager.Instance.isGameOver) return;
             if (playerTransform == null || currentHealth <= 0) return;
 
-            // 3. ÏòÁ÷³¡Òª·½Ïò
+            // 3. å‘æµåœºè¦æ–¹å‘
             Vector2 moveDir = FlowFieldManager.Instance.GetDirection(transform.position);
 
-            // 4. ¸ù¾İÀàĞÍÖ´ĞĞ²»Í¬µÄ AI
+            // 4. æ ¹æ®ç±»å‹æ‰§è¡Œä¸åŒçš„ AI
             if (enemyType == EnemyType.Melee)
             {
                 TickMelee(moveDir);
@@ -93,70 +93,70 @@ namespace ArenaDemo
             }
         }
 
-        // ================= ½üÕ½Âß¼­ =================
-        // ¡¾½üÕ½Âß¼­¡¿£ºË³×ÅÁ÷³¡×·ÈË£¬¿¿½üÁËÒ§ÈË
+        // ================= è¿‘æˆ˜é€»è¾‘ =================
+        // ã€è¿‘æˆ˜é€»è¾‘ã€‘ï¼šé¡ºç€æµåœºè¿½äººï¼Œé è¿‘äº†å’¬äºº
         private void TickMelee(Vector2 moveDir)
         {
-            // 1. Ë³×ÅÁ÷³¡·½ÏòÒÆ¶¯£¨Õâ¾ÍÊÇÄãÒªµÄ×·×ÙÂß¼­£©
+            // 1. é¡ºç€æµåœºæ–¹å‘ç§»åŠ¨ï¼ˆè¿™å°±æ˜¯ä½ è¦çš„è¿½è¸ªé€»è¾‘ï¼‰
             rb.velocity = moveDir * moveSpeed;
 
-            // 2. Èç¹ûÓĞ·½Ïò£¬¾Í×ªÉíÃæ³¯ÒÆ¶¯·½Ïò
+            // 2. å¦‚æœæœ‰æ–¹å‘ï¼Œå°±è½¬èº«é¢æœç§»åŠ¨æ–¹å‘
             if (moveDir != Vector2.zero) RotateToDirection(moveDir);
 
-            // 3. ¼ÆËãºÍÍæ¼ÒµÄ¾àÀë
+            // 3. è®¡ç®—å’Œç©å®¶çš„è·ç¦»
             float distance = Vector2.Distance(transform.position, playerTransform.position);
 
-            // 4. Èç¹ûÌùÁ³ÁË£¬ÇÒ¹¥»÷ÀäÈ´ºÃÁË£¬¾ÍÒ§ÈË
+            // 4. å¦‚æœè´´è„¸äº†ï¼Œä¸”æ”»å‡»å†·å´å¥½äº†ï¼Œå°±å’¬äºº
             if (distance <= 1.2f && Time.time >= nextAttackTime)
             {
                 nextAttackTime = Time.time + enemyAttackCooldown;
-                Debug.Log("¡¾½üÕ½¹Ö¡¿Ò§µ½Íæ¼Ò£¡");
+                Debug.Log("ã€è¿‘æˆ˜æ€ªã€‘å’¬åˆ°ç©å®¶ï¼");
 
-                // TODO: ¿ÛÍæ¼ÒÑª£¬ÀıÈç£º
-                // playerTransform.GetComponent<ArenaPlayer>().TakeDamage(meleeDamage);
+                // TODO: æ‰£ç©å®¶è¡€ï¼Œä¾‹å¦‚ï¼š
+                playerTransform.GetComponent<ArenaPlayer>().TakeDamage(meleeDamage);
             }
         }
 
-        // ================= Ô¶³ÌÂß¼­ =================
+        // ================= è¿œç¨‹é€»è¾‘ =================
         private void TickRanged(Vector2 moveDir)
         {
             Vector2 dirToPlayer = (playerTransform.position - transform.position).normalized;
             float distance = Vector2.Distance(transform.position, playerTransform.position);
 
-            // ÊÓÏß¼ì²â
+            // è§†çº¿æ£€æµ‹
             RaycastHit2D hit = Physics2D.Raycast(transform.position, dirToPlayer, distance, solidMask);
             bool hasClearShot = (hit.collider == null);
 
-            // ×ßÎ»£¨·Å·çóİ£©
+            // èµ°ä½ï¼ˆæ”¾é£ç­ï¼‰
             if (distance > rangedAttackDistance)
-                rb.velocity = moveDir * moveSpeed; // ¿¿½ü
+                rb.velocity = moveDir * moveSpeed; // é è¿‘
             else if (distance < 4f)
-                rb.velocity = -moveDir * moveSpeed; // ºóÍË
+                rb.velocity = -moveDir * moveSpeed; // åé€€
             else
-                rb.velocity = Vector2.zero; // Õ¾¶¨
+                rb.velocity = Vector2.zero; // ç«™å®š
 
             RotateToDirection(dirToPlayer);
 
-            // ¿ªÇ¹£¨ÓĞÊÓÏßÇÒÀäÈ´ºÃ£©
+            // å¼€æªï¼ˆæœ‰è§†çº¿ä¸”å†·å´å¥½ï¼‰
             if (hasClearShot && distance <= rangedAttackDistance && Time.time >= nextAttackTime)
             {
                 nextAttackTime = Time.time + enemyAttackCooldown;
-                Debug.Log("¡¾Ô¶³Ì¹Ö¡¿¿ªÇ¹£¡");
+                Debug.Log("ã€è¿œç¨‹æ€ªã€‘å¼€æªï¼");
 
                 if (enemyBulletPrefab != null)
                 {
                     ArenaBullet bullet = ObjectPoolManager.Instance.Spawn<ArenaBullet>(
                         enemyBulletPrefab, transform.position, Quaternion.identity);
-                    if (bullet != null) bullet.Init(dirToPlayer, true); // true´ú±íÊÇµĞÈË×Óµ¯
+                    if (bullet != null) bullet.Init(dirToPlayer, true); // trueä»£è¡¨æ˜¯æ•Œäººå­å¼¹
                 }
             }
         }
 
-        // ================= ¸¨Öú·½·¨ =================
+        // ================= è¾…åŠ©æ–¹æ³• =================
         private void RotateToDirection(Vector2 dir)
         {
             float targetAngle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
-            // targetAngle += 90f; // Èç¹ûÄãµÄÃÀÊõ³õÊ¼³¯ÏÂ£¬°ÑÕâÀï½â¿ª
+            // targetAngle += 90f; // å¦‚æœä½ çš„ç¾æœ¯åˆå§‹æœä¸‹ï¼ŒæŠŠè¿™é‡Œè§£å¼€
             float smoothAngle = Mathf.LerpAngle(transform.eulerAngles.z, targetAngle, Time.deltaTime * 15f);
             transform.rotation = Quaternion.Euler(0, 0, smoothAngle);
         }

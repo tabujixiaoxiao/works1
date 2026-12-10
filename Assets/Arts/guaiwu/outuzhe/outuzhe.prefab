@@ -323,11 +323,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemyType: 1
   maxHealth: 10
-  moveSpeed: 3
+  moveSpeed: 1
   meleeDamage: 10
   enemyAttackCooldown: 1.5
   rangedAttackDistance: 8
-  enemyBulletPrefab: {fileID: 0}
+  enemyBulletPrefab: {fileID: 2256433285417905031, guid: 7a5030390797aa84a9669a50d8774cb7, type: 3}
   solidMask:
     serializedVersion: 2
     m_Bits: 256
@@ -403,7 +403,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!1 &1767460794168165326
 GameObject:
   m_ObjectHideFlags: 0

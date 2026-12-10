@@ -17,7 +17,17 @@ namespace ArenaDemo
         public void Init(Vector2 direction, bool fromEnemy = false)
         {
             isEnemyBullet = fromEnemy;
+
+            // 1. 强行唤醒
+            rb.WakeUp();
+
+            // 2. 核心：让子弹的旋转角度对准它的飞行方向！
+            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            transform.rotation = Quaternion.Euler(0, 0, angle);
+
+            // 3. 给速度
             rb.velocity = direction * speed;
+
         }
         void Update()
         {
@@ -49,6 +59,7 @@ namespace ArenaDemo
                 Debug.Log("玩家被射中啦！");
                 // other.GetComponent<ArenaPlayer>().TakeDamage(damage);
                 ObjectPoolManager.Instance.Return(gameObject);
+                Debug.Log("回收子弹");
             }
         }
     }
