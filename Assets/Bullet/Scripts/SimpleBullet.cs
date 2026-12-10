@@ -57,7 +57,7 @@ namespace ArenaDemo
             {
                 // 敌人的子弹打玩家
                 Debug.Log("玩家被射中啦！");
-                // other.GetComponent<ArenaPlayer>().TakeDamage(damage);
+                other.GetComponent<SimplePlayerController>().TakeDamage(damage);
                 ObjectPoolManager.Instance.Return(gameObject);
                 Debug.Log("回收子弹");
             }

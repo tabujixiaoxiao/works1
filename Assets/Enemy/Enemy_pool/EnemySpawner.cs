@@ -76,5 +76,10 @@ namespace ArenaDemo
             }
             return Vector2.zero;
         }
+        public void StopSpawning()
+        {
+            StopAllCoroutines(); // 直接停掉生成怪物的协程
+            Debug.Log("刷怪已停止！");
+        }
     }
 }

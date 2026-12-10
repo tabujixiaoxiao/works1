@@ -1,33 +1,35 @@
-using System;
+ï»¿using System;
 using ArenaDemo;
 using UnityEngine;
 
 public class SimplePlayerController : MonoBehaviour
 {
     [Header("Bullet Setup")]
-    public GameObject bulletPrefab; // ÔÚÃæ°åÀï°ÑÄãµÄ Cube ÍÏ½øÀ´
-    public Transform firePoint;     // Ç¹¿ÚÎ»ÖÃ£¨¿ÉÒÔÔÚÍæ¼ÒÏÂÃæ½¨¸ö¿ÕÎïÌåµ±Ç¹¿Ú£©
-    public float fireRate = 0.1f;   // ÉäËÙ£¨Ã¿0.1ÃëÒ»·¢£©
+    public GameObject bulletPrefab; // åœ¨é¢æ¿é‡ŒæŠŠä½ çš„ Cube æ‹–è¿›æ¥
+    public Transform firePoint;     // æªå£ä½ç½®ï¼ˆå¯ä»¥åœ¨ç©å®¶ä¸‹é¢å»ºä¸ªç©ºç‰©ä½“å½“æªå£ï¼‰
+    public float fireRate = 0.1f;   // å°„é€Ÿï¼ˆæ¯0.1ç§’ä¸€å‘ï¼‰
 
     private float nextFireTime = 0f;
-    private Camera mainCamera;      // ÓÃÓÚÈÃ×Óµ¯³¯ÏòÊó±ê
-    [Header("Íæ¼ÒÊôĞÔ")]
+    private Camera mainCamera;      // ç”¨äºè®©å­å¼¹æœå‘é¼ æ ‡
+    [Header("ç©å®¶å±æ€§")]
     public float maxHealth = 100f;
     private float currentHealth;
     public event Action<float, float> OnHealthChanged;
+    public bool isDead = false; // ğŸŒŸ æ–°å¢ï¼šæ­»äº¡æ ‡è®°
 
 
     void Start()
     {
         mainCamera = Camera.main;
         currentHealth = maxHealth;
-        // ÓÎÏ·¿ªÊ¼Ê±£¬°Ñ³õÊ¼ÑªÁ¿Í¨Öª¸ø UI
+        // æ¸¸æˆå¼€å§‹æ—¶ï¼ŒæŠŠåˆå§‹è¡€é‡é€šçŸ¥ç»™ UI
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
     }
 
     void Update()
     {
-        // 1. ¼ì²âÊó±ê×ó¼ü
+        // 1. æ£€æµ‹é¼ æ ‡å·¦é”®
+        if (isDead) return;
         if (Input.GetMouseButton(0) && Time.time >= nextFireTime)
         {
             nextFireTime = Time.time + fireRate;
@@ -35,24 +37,24 @@ public class SimplePlayerController : MonoBehaviour
         }
     }
 
-    // ¼ÙÉèÄã¼ì²âµ½Êó±ê×ó¼ü°´ÏÂÁË
+    // å‡è®¾ä½ æ£€æµ‹åˆ°é¼ æ ‡å·¦é”®æŒ‰ä¸‹äº†
     void Shoot()
     {
-        // 1. »ñÈ¡Êó±ê·½Ïò
+        // 1. è·å–é¼ æ ‡æ–¹å‘
         Vector3 mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
         mousePos.z = 0;
         Vector2 shootDir = (mousePos - firePoint.position).normalized;
 
-        // 2. ¼ÆËã×Óµ¯µÄĞı×ª½Ç¶È£¨ÖØµã£ºÈÃ×Óµ¯Í·¶Ô×¼Êó±ê£©
-        // 2D ÓÎÏ·Àï£¬¼ÆËã³¯ÏòÍ¨³£ÓÃ Atan2 Ëã³ö½Ç¶È£¬ÔÙ×ª³ÉËÄÔªÊı
+        // 2. è®¡ç®—å­å¼¹çš„æ—‹è½¬è§’åº¦ï¼ˆé‡ç‚¹ï¼šè®©å­å¼¹å¤´å¯¹å‡†é¼ æ ‡ï¼‰
+        // 2D æ¸¸æˆé‡Œï¼Œè®¡ç®—æœå‘é€šå¸¸ç”¨ Atan2 ç®—å‡ºè§’åº¦ï¼Œå†è½¬æˆå››å…ƒæ•°
         float angle = Mathf.Atan2(shootDir.y, shootDir.x) * Mathf.Rad2Deg;
         Quaternion bulletRotation = Quaternion.Euler(0, 0, angle);
 
-        // 3. ´Ó¶ÔÏó³ØÄÃ×Óµ¯£¬´«Èë¼ÆËãºÃµÄ½Ç¶È
+        // 3. ä»å¯¹è±¡æ± æ‹¿å­å¼¹ï¼Œä¼ å…¥è®¡ç®—å¥½çš„è§’åº¦
         ArenaBullet bullet = ObjectPoolManager.Instance.Spawn<ArenaBullet>(
             bulletPrefab,
             firePoint.position,
-            bulletRotation // ÕâÀï¸Ä³ÉÁË¼ÆËãºÃµÄ½Ç¶È
+            bulletRotation // è¿™é‡Œæ”¹æˆäº†è®¡ç®—å¥½çš„è§’åº¦
         );
     }
     public void TakeDamage(float damage)
@@ -60,14 +62,28 @@ public class SimplePlayerController : MonoBehaviour
         if (currentHealth <= 0) return;
 
         currentHealth -= damage;
-        currentHealth = Mathf.Max(0, currentHealth); // ·ÀÖ¹ÑªÁ¿±ä³É¸ºÊı
+        currentHealth = Mathf.Max(0, currentHealth); // é˜²æ­¢è¡€é‡å˜æˆè´Ÿæ•°
 
-        // ¹ã²¥ÊÂ¼ş£¨¸æËßËùÓĞ¼àÌıÕß£¬ÑªÁ¿±äÁË£©
+        // å¹¿æ’­äº‹ä»¶ï¼ˆå‘Šè¯‰æ‰€æœ‰ç›‘å¬è€…ï¼Œè¡€é‡å˜äº†ï¼‰
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
 
         if (currentHealth <= 0)
         {
             //Die();
+        }
+    }
+    private void Die()
+    {
+        isDead = true;
+        Debug.Log("ç©å®¶æ­»äº¡ï¼");
+
+        // åœæ­¢ç§»åŠ¨
+        GetComponent<Rigidbody2D>().velocity = Vector2.zero;
+
+        // ğŸŒŸ é€šçŸ¥ GameManager æ¸¸æˆç»“æŸ
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.GameOver();
         }
     }
 

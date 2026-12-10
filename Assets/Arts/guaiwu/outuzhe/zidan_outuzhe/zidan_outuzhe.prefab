@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2006155843441980316}
   - component: {fileID: 3554894494381909774}
-  m_Layer: 9
+  m_Layer: 11
   m_Name: zidan_outuzhe
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -96,7 +96,7 @@ GameObject:
   - component: {fileID: 6836108658040114705}
   - component: {fileID: 8056272253295755341}
   - component: {fileID: 330683943156339022}
-  m_Layer: 9
+  m_Layer: 11
   m_Name: zidan_outuzhe_feimo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5008,7 +5008,7 @@ GameObject:
   - component: {fileID: 3775001174238215114}
   - component: {fileID: -1555405651601285884}
   - component: {fileID: -1246476455484523750}
-  m_Layer: 9
+  m_Layer: 11
   m_Name: zidan_outuzhe
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -5149,7 +5149,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4720897043163445070}
   - component: {fileID: 6761569453122577130}
-  m_Layer: 9
+  m_Layer: 11
   m_Name: zidan_outuzhe_jianshe2_r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5233,7 +5233,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6142343984370614675}
   - component: {fileID: 6821568670600966383}
-  m_Layer: 9
+  m_Layer: 11
   m_Name: zidan_outuzhe_tuowei
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5378,7 +5378,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8428572425949962619}
   - component: {fileID: 3546129783198754478}
-  m_Layer: 9
+  m_Layer: 11
   m_Name: wallpaper (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5462,7 +5462,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2635592294925023019}
   - component: {fileID: 7450228036494978816}
-  m_Layer: 9
+  m_Layer: 11
   m_Name: zidan_outuzhe_jianshe2_l
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5545,7 +5545,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2690222483211999498}
-  m_Layer: 9
+  m_Layer: 11
   m_Name: root
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5583,7 +5583,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7500629917994451454}
   - component: {fileID: 2083755928104953495}
-  m_Layer: 9
+  m_Layer: 11
   m_Name: zidan_outuzhe_yeti
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5667,7 +5667,7 @@ GameObject:
   m_Component:
   - component: {fileID: 874020154816186121}
   - component: {fileID: 5460253811219257786}
-  m_Layer: 9
+  m_Layer: 11
   m_Name: zidan_outuzhe_jianshe
   m_TagString: Untagged
   m_Icon: {fileID: 0}

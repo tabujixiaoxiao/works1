@@ -16,8 +16,8 @@ TagManager:
   - 
   - ArenaSolid
   - Enemy
-  - 
-  - 
+  - Player
+  - EnemyBullet
   - 
   - 
   - 

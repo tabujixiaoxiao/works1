@@ -109,11 +109,14 @@ namespace ArenaDemo
             // 4. 如果贴脸了，且攻击冷却好了，就咬人
             if (distance <= 1.2f && Time.time >= nextAttackTime)
             {
+                rb.velocity = Vector2.zero; // 强制速度清零，防止流场方向导致的微调
+                                            // 面朝玩家
+                RotateToDirection((playerTransform.position - transform.position).normalized);
                 nextAttackTime = Time.time + enemyAttackCooldown;
                 Debug.Log("【近战怪】咬到玩家！");
 
                 // TODO: 扣玩家血，例如：
-                playerTransform.GetComponent<ArenaPlayer>().TakeDamage(meleeDamage);
+                playerTransform.GetComponent<SimplePlayerController>().TakeDamage(meleeDamage);
             }
         }
 
