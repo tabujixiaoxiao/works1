@@ -7,16 +7,16 @@ namespace ArenaDemo
         public float speed = 20f;
         private Rigidbody2D rb;
         public float damage = 5f;
+        private bool isEnemyBullet = false;
 
         private void Awake()
         {
             rb = GetComponent<Rigidbody2D>();
         }
 
-        public void Init(Vector2 direction)
+        public void Init(Vector2 direction, bool fromEnemy = false)
         {
-            // 因为生成时已经旋转好了，这里可以直接用 transform.right 飞
-            // 或者为了保险，继续用传入的 direction * speed
+            isEnemyBullet = fromEnemy;
             rb.velocity = direction * speed;
         }
         void Update()
@@ -34,7 +34,6 @@ namespace ArenaDemo
                 if (other.CompareTag("Enemy")) // 记得给你的怪物Prefab打上 "Enemy" 标签
                 {
                     // 获取怪物身上的脚本，调用扣血方法
-                    Debug.Log("zaochengshanghai ");
                     ArenaEnemy enemy = other.GetComponent<ArenaEnemy>();
                     if (enemy != null)
                     {
@@ -42,6 +41,13 @@ namespace ArenaDemo
                     }
                 }
 
+                ObjectPoolManager.Instance.Return(gameObject);
+            }
+            else if (isEnemyBullet && other.CompareTag("Player"))
+            {
+                // 敌人的子弹打玩家
+                Debug.Log("玩家被射中啦！");
+                // other.GetComponent<ArenaPlayer>().TakeDamage(damage);
                 ObjectPoolManager.Instance.Return(gameObject);
             }
         }

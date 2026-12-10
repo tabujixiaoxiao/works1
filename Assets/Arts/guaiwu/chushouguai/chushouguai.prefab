@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4776327737850320491}
   - component: {fileID: 323591805027604355}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: chushouguai_arm3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24,12 +24,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 45236350995153984}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: -0.3393864, w: 0.9406471}
   m_LocalPosition: {x: -0.09399998, y: -0.44099998, z: 0}
   m_LocalScale: {x: 0.7434, y: 0.89882, z: 0.8823799}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6432713006909591734}
-  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -39.679}
 --- !u!212 &323591805027604355
 SpriteRenderer:
@@ -42,6 +43,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -92,7 +94,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3708198136024526153}
   - component: {fileID: 5181594250366645072}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: chushouguai_arm4_
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -106,12 +108,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 306706780894833901}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0.6897962, w: 0.7240037}
   m_LocalPosition: {x: -0.66957915, y: 0.44578525, z: 0}
   m_LocalScale: {x: 0.8238109, y: 0.8238113, z: 0.8238109}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2124764469942582608}
-  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -87.228004}
 --- !u!212 &5181594250366645072
 SpriteRenderer:
@@ -124,6 +127,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -173,7 +177,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2124764469942582608}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: arm_l
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -187,9 +191,11 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 407145062504700705}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7925402374852440333}
   - {fileID: 4699602259882752122}
@@ -200,7 +206,6 @@ Transform:
   - {fileID: 3685855720581232712}
   - {fileID: 3791233470916551719}
   m_Father: {fileID: 9074395655063602000}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &501424830199393735
 GameObject:
@@ -212,7 +217,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5595594814529343178}
   - component: {fileID: 7389008621524985714}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: chushouguai_head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -226,14 +231,15 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 501424830199393735}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0.011, y: 0.005, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 310753730266743568}
   - {fileID: 4481183769984340873}
   m_Father: {fileID: 2199027136212191272}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &7389008621524985714
 SpriteRenderer:
@@ -246,6 +252,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -296,7 +303,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9009324867137221046}
   - component: {fileID: 5880652943891275426}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: chushouguai_leg_back_l
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -310,12 +317,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1134258037222465109}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.029156473, w: 0.9995749}
   m_LocalPosition: {x: 0.196, y: 0.161, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2344048243629091977}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 3.3420002}
 --- !u!212 &5880652943891275426
 SpriteRenderer:
@@ -328,6 +336,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -378,7 +387,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9150891293735654995}
   - component: {fileID: 3499097644746106830}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: chushouguai_foot_r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -392,12 +401,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1529279912683243189}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.0018325554, w: 0.99999833}
   m_LocalPosition: {x: 0.0967464, y: -0.3148553, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 288217392253556830}
-  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &3499097644746106830
 SpriteRenderer:
@@ -410,6 +420,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -459,7 +470,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5369261364506269354}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: underbody
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -473,14 +484,15 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1682555893400461074}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2344048243629091977}
   - {fileID: 288217392253556830}
   m_Father: {fileID: 389110964156128468}
-  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1912500595924486140
 GameObject:
@@ -492,7 +504,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3791233470916551719}
   - component: {fileID: 594684124030368348}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: chushouguai_arm6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -506,13 +518,14 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1912500595924486140}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.2584716, w: -0.9660189}
   m_LocalPosition: {x: -0.9191097, y: 0.424141, z: 0}
   m_LocalScale: {x: 1.1971824, y: 1.02256, z: 1.099512}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6108050984886822266}
   m_Father: {fileID: 2124764469942582608}
-  m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -29.959002}
 --- !u!212 &594684124030368348
 SpriteRenderer:
@@ -525,6 +538,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -575,7 +589,7 @@ GameObject:
   m_Component:
   - component: {fileID: 310753730266743568}
   - component: {fileID: 3722263008720539818}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: chushouguai_yachi
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -589,12 +603,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2432910914729822522}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0.066, y: 0.109, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5595594814529343178}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &3722263008720539818
 SpriteRenderer:
@@ -607,6 +622,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -656,7 +672,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6432713006909591734}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: arm_r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -670,9 +686,11 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2519788802810922675}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1392944672064939084}
   - {fileID: 374595283337907087}
@@ -683,7 +701,6 @@ Transform:
   - {fileID: 3929794179755470417}
   - {fileID: 121761379729305766}
   m_Father: {fileID: 9074395655063602000}
-  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2631207516541432372
 GameObject:
@@ -695,7 +712,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2686375883074800988}
   - component: {fileID: 5227500326363860846}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: chushouguai_foot_l
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -709,12 +726,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2631207516541432372}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.0018325554, w: 0.99999833}
   m_LocalPosition: {x: 0.10252404, y: 0.2911699, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2344048243629091977}
-  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &5227500326363860846
 SpriteRenderer:
@@ -727,6 +745,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -776,7 +795,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 288217392253556830}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: leg_r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -790,15 +809,16 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3067196735254955085}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6264619679667182272}
   - {fileID: 4934452149762226818}
   - {fileID: 9150891293735654995}
   m_Father: {fileID: 5369261364506269354}
-  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3152141294319684324
 GameObject:
@@ -809,7 +829,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2344048243629091977}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: leg_l
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -823,15 +843,16 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3152141294319684324}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 9009324867137221046}
   - {fileID: 4183541636342452064}
   - {fileID: 2686375883074800988}
   m_Father: {fileID: 5369261364506269354}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3436211205901466820
 GameObject:
@@ -843,7 +864,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4481183769984340873}
   - component: {fileID: 3361940702420407628}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: chushouguai_yachi (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -857,12 +878,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3436211205901466820}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0.066, y: -0.109, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5595594814529343178}
-  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &3361940702420407628
 SpriteRenderer:
@@ -875,6 +897,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -925,7 +948,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3685855720581232712}
   - component: {fileID: 8273839310119456876}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: chushouguai_arm5_
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -939,12 +962,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4234443625319484956}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.6603988, w: -0.7509151}
   m_LocalPosition: {x: -0.8273084, y: 0.39833525, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2124764469942582608}
-  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -82.661}
 --- !u!212 &8273839310119456876
 SpriteRenderer:
@@ -957,6 +981,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -1007,7 +1032,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2145934094893999684}
   - component: {fileID: 5177065213545043233}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: chushouguai_arm4_
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1021,12 +1046,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4309446072949500354}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.6575988, w: 0.7533684}
   m_LocalPosition: {x: -0.343, y: -0.412, z: 0}
   m_LocalScale: {x: 0.82380986, y: 0.82380986, z: 0.82381}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6432713006909591734}
-  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 82.234}
 --- !u!212 &5177065213545043233
 SpriteRenderer:
@@ -1039,6 +1065,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -1089,7 +1116,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9219766841119474513}
   - component: {fileID: 1602173901400265898}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: chushouguai_arm2_
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1103,12 +1130,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4398875469968358613}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.72284055, w: 0.69101495}
   m_LocalPosition: {x: 0.045, y: -0.533, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6432713006909591734}
-  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 92.579}
 --- !u!212 &1602173901400265898
 SpriteRenderer:
@@ -1121,6 +1149,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -1171,7 +1200,7 @@ GameObject:
   m_Component:
   - component: {fileID: 198164390715291992}
   - component: {fileID: 1755411525325821641}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: chushouguai_arm3_
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1185,12 +1214,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4409248412274439532}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0.6840695, w: 0.72941685}
   m_LocalPosition: {x: -0.3942979, y: 0.4829634, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2124764469942582608}
-  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -86.325005}
 --- !u!212 &1755411525325821641
 SpriteRenderer:
@@ -1203,6 +1233,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -1253,9 +1284,12 @@ GameObject:
   m_Component:
   - component: {fileID: 6020248864128231812}
   - component: {fileID: 7785278365210803192}
-  m_Layer: 0
+  - component: {fileID: -7219934438944288925}
+  - component: {fileID: -5166335317040045085}
+  - component: {fileID: -3869860848994831217}
+  m_Layer: 9
   m_Name: chushouguai
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1267,17 +1301,18 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4824032803256233157}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 389110964156128468}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &7785278365210803192
 Animator:
-  serializedVersion: 3
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -1290,10 +1325,107 @@ Animator:
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &-7219934438944288925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4824032803256233157}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4ddcaf6daff27a4d89f584a916ad71d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enemyType: 0
+  maxHealth: 10
+  moveSpeed: 3
+  meleeDamage: 10
+  enemyAttackCooldown: 1.5
+  rangedAttackDistance: 8
+  enemyBulletPrefab: {fileID: 0}
+  solidMask:
+    serializedVersion: 2
+    m_Bits: 256
+  playerTransform: {fileID: 0}
+--- !u!50 &-5166335317040045085
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4824032803256233157}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
+--- !u!61 &-3869860848994831217
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4824032803256233157}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 1, y: 1}
+  m_EdgeRadius: 0
 --- !u!1 &4953696273028251860
 GameObject:
   m_ObjectHideFlags: 0
@@ -1304,7 +1436,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5399190574845615430}
   - component: {fileID: 8955538445355927993}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: chushouguai_pigu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1318,12 +1450,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4953696273028251860}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 389110964156128468}
-  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &8955538445355927993
 SpriteRenderer:
@@ -1336,6 +1469,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -1386,7 +1520,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2199027136212191272}
   - component: {fileID: 8374891960675557263}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: chushouguai_etou
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1400,13 +1534,14 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5041513202121427125}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0.294, y: -0.005, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5595594814529343178}
   m_Father: {fileID: 9074395655063602000}
-  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &8374891960675557263
 SpriteRenderer:
@@ -1419,6 +1554,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -1469,7 +1605,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3929794179755470417}
   - component: {fileID: 5886331404400844362}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: chushouguai_arm5_
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1483,12 +1619,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5339846384450798271}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.6270594, w: 0.77897143}
   m_LocalPosition: {x: -0.496, y: -0.351, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6432713006909591734}
-  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 77.66701}
 --- !u!212 &5886331404400844362
 SpriteRenderer:
@@ -1501,6 +1638,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -1550,7 +1688,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 389110964156128468}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: root
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1564,16 +1702,17 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5464415242746799644}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 9074395655063602000}
   - {fileID: 5399190574845615430}
   - {fileID: 5369261364506269354}
   - {fileID: 6903455096028439285}
   m_Father: {fileID: 6020248864128231812}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5998988904758567213
 GameObject:
@@ -1585,7 +1724,7 @@ GameObject:
   m_Component:
   - component: {fileID: 102234815386671750}
   - component: {fileID: 639033447278667831}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: chushouguai_arm3_
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1599,12 +1738,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5998988904758567213}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.6516418, w: 0.7585269}
   m_LocalPosition: {x: -0.07199997, y: -0.473, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6432713006909591734}
-  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 81.331}
 --- !u!212 &639033447278667831
 SpriteRenderer:
@@ -1617,6 +1757,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -1667,7 +1808,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4699602259882752122}
   - component: {fileID: 7265411118192538954}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: chushouguai_arm1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1681,12 +1822,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6112690053275490252}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0.6386917, w: -0.76946276}
   m_LocalPosition: {x: 0.041, y: 0.355, z: 0}
   m_LocalScale: {x: 1, y: 0.8669633, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2124764469942582608}
-  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 79.38901}
 --- !u!212 &7265411118192538954
 SpriteRenderer:
@@ -1699,6 +1841,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -1749,7 +1892,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7925402374852440333}
   - component: {fileID: 7912028536257471326}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: chushouguai_guanjie
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1763,12 +1906,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6144012861460965192}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.5645909, w: 0.8253709}
   m_LocalPosition: {x: -0.233, y: 0.46860743, z: 0}
   m_LocalScale: {x: 0.9368644, y: 1.0626166, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2124764469942582608}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 68.748}
 --- !u!212 &7912028536257471326
 SpriteRenderer:
@@ -1781,6 +1925,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -1831,7 +1976,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6903455096028439285}
   - component: {fileID: 57988687367074528}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: guaiwu_com_yinying
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1845,12 +1990,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6374050409754812096}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0.0677, y: -0.01, z: 0}
   m_LocalScale: {x: 0.7580926, y: 0.7853528, z: 0.7853528}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 389110964156128468}
-  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &57988687367074528
 SpriteRenderer:
@@ -1863,6 +2009,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -1913,7 +2060,7 @@ GameObject:
   m_Component:
   - component: {fileID: 121761379729305766}
   - component: {fileID: 7454532267262516925}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: chushouguai_arm6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1927,13 +2074,14 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6380116923250318767}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.21614137, w: 0.9763621}
   m_LocalPosition: {x: -0.5896989, y: -0.3687166, z: 0}
   m_LocalScale: {x: 1.1971799, y: 1.02256, z: 1.09951}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8722243328927133938}
   m_Father: {fileID: 6432713006909591734}
-  m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 24.965}
 --- !u!212 &7454532267262516925
 SpriteRenderer:
@@ -1946,6 +2094,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -1996,7 +2145,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1962834342593063555}
   - component: {fileID: 2490472660958412999}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: chushouguai_arm3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2010,12 +2159,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6445942562120703608}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0.29808676, w: -0.9545388}
   m_LocalPosition: {x: -0.419, y: 0.453, z: 0}
   m_LocalScale: {x: 0.74340314, y: 0.8988222, z: 0.8823818}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2124764469942582608}
-  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 34.685}
 --- !u!212 &2490472660958412999
 SpriteRenderer:
@@ -2028,6 +2178,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -2078,7 +2229,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9074395655063602000}
   - component: {fileID: 2718416515620066227}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: chushouguai_body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2092,15 +2243,16 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6596572537412153710}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0.346, y: -0.009, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2124764469942582608}
   - {fileID: 6432713006909591734}
   - {fileID: 2199027136212191272}
   m_Father: {fileID: 389110964156128468}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &2718416515620066227
 SpriteRenderer:
@@ -2113,6 +2265,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -2163,7 +2316,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6264619679667182272}
   - component: {fileID: 6084625587476956218}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: chushouguai_leg_back_r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2177,12 +2330,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6888537880991521126}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: -0.029160226, w: 0.9995748}
   m_LocalPosition: {x: 0.209, y: -0.187, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 288217392253556830}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -3.342}
 --- !u!212 &6084625587476956218
 SpriteRenderer:
@@ -2195,6 +2349,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -2245,7 +2400,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3841705056321489380}
   - component: {fileID: 3969305398206903098}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: chushouguai_arm2_
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2259,12 +2414,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6995606444925751595}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0.72283775, w: 0.69101775}
   m_LocalPosition: {x: -0.273, y: 0.51900005, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2124764469942582608}
-  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -92.579}
 --- !u!212 &3969305398206903098
 SpriteRenderer:
@@ -2277,6 +2433,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -2327,7 +2484,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6108050984886822266}
   - component: {fileID: 3406327752098694111}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: chushouguai_yinying_
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2341,12 +2498,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7178901261239539780}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0.4507937, w: 0.8926282}
   m_LocalPosition: {x: -0.058, y: -0.054, z: 0}
   m_LocalScale: {x: 0.94134206, y: 0.86398363, z: 0.9094944}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3791233470916551719}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -53.589}
 --- !u!212 &3406327752098694111
 SpriteRenderer:
@@ -2359,6 +2517,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -2409,7 +2568,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8722243328927133938}
   - component: {fileID: 396258520728399532}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: chushouguai_yinying_
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2423,12 +2582,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7620561467578602649}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.5453111, w: 0.8382338}
   m_LocalPosition: {x: -0.026, y: 0.031, z: 0}
   m_LocalScale: {x: 0.9413426, y: 0.86398506, z: 0.9094961}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 121761379729305766}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 66.092}
 --- !u!212 &396258520728399532
 SpriteRenderer:
@@ -2441,6 +2601,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -2491,7 +2652,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4183541636342452064}
   - component: {fileID: 4563970402411871720}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: chushouguai_leg_front_l
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2505,12 +2666,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7711469250490773459}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -0.098000005, y: 0.234, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2344048243629091977}
-  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &4563970402411871720
 SpriteRenderer:
@@ -2523,6 +2685,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -2573,7 +2736,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1392944672064939084}
   - component: {fileID: 5670555635951166656}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: chushouguai_guanjie
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2587,12 +2750,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7783922162212965492}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.47946545, w: 0.87756073}
   m_LocalPosition: {x: 0.16, y: -0.452, z: 0}
   m_LocalScale: {x: 0.93686, y: 1.0626199, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6432713006909591734}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 57.301}
 --- !u!212 &5670555635951166656
 SpriteRenderer:
@@ -2605,6 +2769,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -2655,7 +2820,7 @@ GameObject:
   m_Component:
   - component: {fileID: 374595283337907087}
   - component: {fileID: 3635486394249802110}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: chushouguai_arm1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2669,12 +2834,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8558301261950076001}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0.3304576, w: -0.94382083}
   m_LocalPosition: {x: -0.081, y: -0.2855, z: 0}
   m_LocalScale: {x: 1, y: 0.8508611, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6432713006909591734}
-  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 38.593002}
 --- !u!212 &3635486394249802110
 SpriteRenderer:
@@ -2687,6 +2853,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -2737,7 +2904,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4934452149762226818}
   - component: {fileID: 1387408388119527270}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: chushouguai_leg_front_r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2751,12 +2918,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8619886922037981683}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -0.092999995, y: -0.234, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 288217392253556830}
-  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1387408388119527270
 SpriteRenderer:
@@ -2769,6 +2937,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1

@@ -7,20 +7,19 @@ namespace ArenaDemo
     public class EnemySpawner : MonoBehaviour
     {
         [Header("生成设置")]
-        public GameObject enemyPrefab;
-        public float spawnInterval = 1f; // 每1.5秒刷一只
-        public int maxEnemyCount = 40;     // 测试题要求：最多40只
+        // 把单个 Prefab 改成了数组，你可以把 3 只不同的怪都拖进来
+        public GameObject[] enemyPrefabs;
+        public float spawnInterval = 1f;
+        public int maxEnemyCount = 40;
 
-        [Header("生成区域（手动设个范围）")]
-        public Vector2 spawnAreaMin; // 比如 (-12, -8)
-        public Vector2 spawnAreaMax; // 比如 (12, 8)
-
+        [Header("生成区域")]
+        public Vector2 spawnAreaMin;
+        public Vector2 spawnAreaMax;
 
         [Header("检查可通行")]
-        public LayerMask wallMask; // 把 ArenaSolid 层勾上
-        public float enemyRadius = 0.5f; // 怪物自身的半径，用来防止卡墙
+        public LayerMask wallMask;
+        public float enemyRadius = 0.5f;
 
-        // 记录当前活着的怪物
         private List<ArenaEnemy> activeEnemies = new List<ArenaEnemy>();
 
         private void Start()
@@ -34,48 +33,48 @@ namespace ArenaDemo
             {
                 yield return new WaitForSeconds(spawnInterval);
 
-                // 1. 检查是否达到上限
-                // 注意：如果怪物死了，你需要把它们从 activeEnemies 里移除
-                // (为了简化，这里只记录数量)
                 if (activeEnemies.Count >= maxEnemyCount) continue;
 
-                // 2. 找一个合法的生成点
                 Vector2 spawnPos = GetValidSpawnPosition();
-                if (spawnPos != Vector2.zero) // 找到了合法点
+                if (spawnPos != Vector2.zero)
                 {
-                    // 3. 从池子生成怪物
-                    Debug.Log("zhaodao");
-                    ArenaEnemy enemy = ObjectPoolManager.Instance.Spawn<ArenaEnemy>(
-                        enemyPrefab,
-                        spawnPos,
-                        Quaternion.identity
-                    );
+                    // 1. 确保数组里真的有东西
+                    if (enemyPrefabs != null && enemyPrefabs.Length > 0)
+                    {
+                        // 2. 随机从数组里抽一个怪物 Prefab
+                        GameObject randomPrefab = enemyPrefabs[Random.Range(0, enemyPrefabs.Length)];
 
-                    // 记录到列表里
-                    activeEnemies.Add(enemy);
+                        // 3. 用抽出来的 Prefab 去对象池生成
+                        ArenaEnemy enemy = ObjectPoolManager.Instance.Spawn<ArenaEnemy>(
+                            randomPrefab,
+                            spawnPos,
+                            Quaternion.identity
+                        );
+
+                        if (enemy != null)
+                        {
+                            activeEnemies.Add(enemy);
+                        }
+                    }
                 }
             }
         }
 
-        // 核心逻辑：防止刷在墙里
         private Vector2 GetValidSpawnPosition()
         {
-            // 尝试 30 次找位置，找不到就算了
             for (int i = 0; i < 30; i++)
             {
                 float randomX = Random.Range(spawnAreaMin.x, spawnAreaMax.x);
                 float randomY = Random.Range(spawnAreaMin.y, spawnAreaMax.y);
                 Vector2 randomPos = new Vector2(randomX, randomY);
 
-                // 用 Physics2D.OverlapCircle 检查这个点周围有没有墙
                 Collider2D hit = Physics2D.OverlapCircle(randomPos, enemyRadius, wallMask);
-
-                if (hit == null) // 周围没墙，说明这个点是空地
+                if (hit == null)
                 {
                     return randomPos;
                 }
             }
-            return Vector2.zero; // 实在找不到就返回零（你可以加点容错逻辑）
+            return Vector2.zero;
         }
     }
 }

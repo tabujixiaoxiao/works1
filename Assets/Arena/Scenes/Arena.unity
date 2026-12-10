@@ -2359,7 +2359,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 27557cae8f505b54199926d0f6c104bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyPrefab: {fileID: 5113658523868874799, guid: 74996f32761b2a94f9e036dc2e74a286, type: 3}
+  enemyPrefabs:
+  - {fileID: 5113658523868874799, guid: 74996f32761b2a94f9e036dc2e74a286, type: 3}
+  - {fileID: 4824032803256233157, guid: 243d182fdad5a6f42b9c5f6281f871a4, type: 3}
+  - {fileID: 1631810677403640105, guid: eed1a8d71c7d09541ad87c560b01c81b, type: 3}
   spawnInterval: 1.5
   maxEnemyCount: 40
   spawnAreaMin: {x: -12, y: 8}
@@ -4521,6 +4524,57 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &1133802371
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1133802373}
+  - component: {fileID: 1133802372}
+  m_Layer: 0
+  m_Name: FlowFieldManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1133802372
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1133802371}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f59bce08d0156bf45879ba659390c55f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cellSize: 1
+  gridSize: {x: 40, y: 30}
+  originPosition: {x: -20, y: -15}
+  wallMask:
+    serializedVersion: 2
+    m_Bits: 256
+  playerTransform: {fileID: 1299290397}
+--- !u!4 &1133802373
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1133802371}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.059783, y: 1.279314, z: -0.06772985}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1134890618
 GameObject:
   m_ObjectHideFlags: 0
@@ -5160,7 +5214,7 @@ GameObject:
   - component: {fileID: 1299290401}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8934,3 +8988,4 @@ SceneRoots:
   - {fileID: 1204499256}
   - {fileID: 1543669086}
   - {fileID: 504418242}
+  - {fileID: 1133802373}

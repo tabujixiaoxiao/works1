@@ -1,0 +1,173 @@
+using UnityEngine;
+
+namespace ArenaDemo
+{
+    public class ArenaEnemy : MonoBehaviour
+    {
+        public enum EnemyType { Melee, Ranged }
+
+        [Header("基础属性")]
+        public EnemyType enemyType;
+        public float maxHealth = 10f;
+        public float moveSpeed = 3f;
+
+        [Header("攻击配置")]
+        public float meleeDamage = 10f;
+        public float enemyAttackCooldown = 1.5f;
+        public float rangedAttackDistance = 8f;
+        public GameObject enemyBulletPrefab; // 远程怪用的子弹
+
+        [Header("引用配置")]
+        public LayerMask solidMask; // 墙的层
+        public Transform playerTransform; // 可以在生成时直接赋值，也可以在OnEnable里找
+
+        private float currentHealth;
+        private float nextAttackTime = 0f;
+        private Rigidbody2D rb;
+        private Animator animator;
+
+        // 闪白相关
+        private SpriteRenderer[] allRenderers;
+        private Color[] originalColors;
+        private float flashTimer = 0f;
+
+        private void Awake()
+        {
+            rb = GetComponent<Rigidbody2D>();
+            animator = GetComponentInChildren<Animator>();
+            allRenderers = GetComponentsInChildren<SpriteRenderer>();
+            originalColors = new Color[allRenderers.Length];
+            for (int i = 0; i < allRenderers.Length; i++)
+                originalColors[i] = allRenderers[i].color;
+        }
+
+        private void OnEnable()
+        {
+            currentHealth = maxHealth;
+            flashTimer = 0f;
+            RestoreColors();
+
+            if (playerTransform == null)
+            {
+                GameObject p = GameObject.FindGameObjectWithTag("Player");
+                if (p != null) playerTransform = p.transform;
+            }
+        }
+
+        public void TakeDamage(float damage)
+        {
+            if (currentHealth <= 0) return;
+            currentHealth -= damage;
+
+            // 闪红
+            flashTimer = 0.1f;
+            SetColor(Color.red);
+
+            if (currentHealth <= 0) Die();
+        }
+
+        private void Update()
+        {
+            // 1. 处理受击闪白
+            if (flashTimer > 0)
+            {
+                flashTimer -= Time.deltaTime;
+                if (flashTimer <= 0) RestoreColors();
+            }
+
+            // 2. 如果游戏结束、玩家为空、或者自己死了，停止 AI
+            //if (GameManager.Instance != null && GameManager.Instance.isGameOver) return;
+            if (playerTransform == null || currentHealth <= 0) return;
+
+            // 3. 向流场要方向
+            Vector2 moveDir = FlowFieldManager.Instance.GetDirection(transform.position);
+
+            // 4. 根据类型执行不同的 AI
+            if (enemyType == EnemyType.Melee)
+            {
+                TickMelee(moveDir);
+            }
+            else
+            {
+                TickRanged(moveDir);
+            }
+        }
+
+        // ================= 近战逻辑 =================
+        // 【近战逻辑】：顺着流场追人，靠近了咬人
+        private void TickMelee(Vector2 moveDir)
+        {
+            // 1. 顺着流场方向移动（这就是你要的追踪逻辑）
+            rb.velocity = moveDir * moveSpeed;
+
+            // 2. 如果有方向，就转身面朝移动方向
+            if (moveDir != Vector2.zero) RotateToDirection(moveDir);
+
+            // 3. 计算和玩家的距离
+            float distance = Vector2.Distance(transform.position, playerTransform.position);
+
+            // 4. 如果贴脸了，且攻击冷却好了，就咬人
+            if (distance <= 1.2f && Time.time >= nextAttackTime)
+            {
+                nextAttackTime = Time.time + enemyAttackCooldown;
+                Debug.Log("【近战怪】咬到玩家！");
+
+                // TODO: 扣玩家血，例如：
+                // playerTransform.GetComponent<ArenaPlayer>().TakeDamage(meleeDamage);
+            }
+        }
+
+        // ================= 远程逻辑 =================
+        private void TickRanged(Vector2 moveDir)
+        {
+            Vector2 dirToPlayer = (playerTransform.position - transform.position).normalized;
+            float distance = Vector2.Distance(transform.position, playerTransform.position);
+
+            // 视线检测
+            RaycastHit2D hit = Physics2D.Raycast(transform.position, dirToPlayer, distance, solidMask);
+            bool hasClearShot = (hit.collider == null);
+
+            // 走位（放风筝）
+            if (distance > rangedAttackDistance)
+                rb.velocity = moveDir * moveSpeed; // 靠近
+            else if (distance < 4f)
+                rb.velocity = -moveDir * moveSpeed; // 后退
+            else
+                rb.velocity = Vector2.zero; // 站定
+
+            RotateToDirection(dirToPlayer);
+
+            // 开枪（有视线且冷却好）
+            if (hasClearShot && distance <= rangedAttackDistance && Time.time >= nextAttackTime)
+            {
+                nextAttackTime = Time.time + enemyAttackCooldown;
+                Debug.Log("【远程怪】开枪！");
+
+                if (enemyBulletPrefab != null)
+                {
+                    ArenaBullet bullet = ObjectPoolManager.Instance.Spawn<ArenaBullet>(
+                        enemyBulletPrefab, transform.position, Quaternion.identity);
+                    if (bullet != null) bullet.Init(dirToPlayer, true); // true代表是敌人子弹
+                }
+            }
+        }
+
+        // ================= 辅助方法 =================
+        private void RotateToDirection(Vector2 dir)
+        {
+            float targetAngle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+            // targetAngle += 90f; // 如果你的美术初始朝下，把这里解开
+            float smoothAngle = Mathf.LerpAngle(transform.eulerAngles.z, targetAngle, Time.deltaTime * 15f);
+            transform.rotation = Quaternion.Euler(0, 0, smoothAngle);
+        }
+
+        private void SetColor(Color c) { foreach (var r in allRenderers) r.color = c; }
+        private void RestoreColors() { for (int i = 0; i < allRenderers.Length; i++) allRenderers[i].color = originalColors[i]; }
+
+        private void Die()
+        {
+            RestoreColors();
+            ObjectPoolManager.Instance.Return(gameObject);
+        }
+    }
+}

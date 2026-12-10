@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4253164903587645607}
   - component: {fileID: 2705115014290897050}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: jiangshi_leg_2_r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -95,7 +95,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6854297903804095216}
   - component: {fileID: 5498832028054594744}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: jiangshi_xiaobi_l
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -180,7 +180,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1306999937248960137}
   - component: {fileID: 8897181869275408757}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: jiangshi_dabi_r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -265,7 +265,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1192854023849808984}
   - component: {fileID: 4408474226267279123}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: jiangshi_body_l
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -350,7 +350,7 @@ GameObject:
   m_Component:
   - component: {fileID: 931546234216776923}
   - component: {fileID: 1789464530079026417}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: jiangshi_foot_l
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -434,7 +434,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3313320557574008107}
   - component: {fileID: 8231522989994233619}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: jiangshi_head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -518,7 +518,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7688433293826869324}
   - component: {fileID: 112497447109454974}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: jiangshi_leg_1_l
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -603,7 +603,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1608842917760197763}
   - component: {fileID: 540611197029378770}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: jiangshi_leg_2_l
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -688,7 +688,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5481875035484314051}
   - component: {fileID: 5407110291322137339}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: jiangshi_foot_r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -772,7 +772,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7155270910863883244}
   - component: {fileID: 6207737686287412811}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: jiangshi_body_r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -857,7 +857,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6274742030827588179}
   - component: {fileID: 5805938102224335761}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: jiangshi_dead_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -941,7 +941,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2126441168593362083}
   - component: {fileID: 9027028869767098159}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: jiangshi_xiaobi_r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1029,7 +1029,7 @@ GameObject:
   - component: {fileID: 5160088133309546641}
   - component: {fileID: -5855739684907849789}
   - component: {fileID: 9205182694124494935}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: bianyi_ganranzhe_sanjieduan
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -1085,7 +1085,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4ddcaf6daff27a4d89f584a916ad71d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  enemyType: 0
   maxHealth: 30
+  moveSpeed: 3
+  meleeDamage: 10
+  enemyAttackCooldown: 1.5
+  rangedAttackDistance: 8
+  enemyBulletPrefab: {fileID: 0}
+  solidMask:
+    serializedVersion: 2
+    m_Bits: 256
+  playerTransform: {fileID: 0}
 --- !u!50 &-5855739684907849789
 Rigidbody2D:
   serializedVersion: 4
@@ -1168,7 +1178,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5809634454217986190}
   - component: {fileID: 5314623572326548728}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: jiangshi_hand_l
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1251,7 +1261,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7502232276356703396}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: root
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1292,7 +1302,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1367430385704882562}
   - component: {fileID: 498047259271224463}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: jiangshi_hand_r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1376,7 +1386,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4119104612168007341}
   - component: {fileID: 7227163853620426524}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: jiangshi_body_back
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1460,7 +1470,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4664885178122780112}
   - component: {fileID: 4863705221050232039}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: jiangshi_dabi_l
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1545,7 +1555,7 @@ GameObject:
   m_Component:
   - component: {fileID: 75530324160174206}
   - component: {fileID: 5705108088227285476}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: jiangshi_leg_1_r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1630,7 +1640,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6901234906436539976}
   - component: {fileID: 1478725149050880316}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: jiangshi_shoulder_l
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1715,7 +1725,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4135152186748106404}
   - component: {fileID: 3755350698533265408}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: jiangshi_shoulder_r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1800,7 +1810,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2570631194158974744}
   - component: {fileID: 338130397303115723}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: guaiwu_com_yinying
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1884,7 +1894,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4385191915782966984}
   - component: {fileID: 592724826214159933}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: jiangshi_body_butt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
