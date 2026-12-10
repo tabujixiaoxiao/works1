@@ -1354,6 +1354,10 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   playerTransform: {fileID: 0}
+  dropPrefab: {fileID: 0}
+  dropPrefabs:
+  - {fileID: 7570181253141022452, guid: 7eee4c4b644d3684b96b0f3ddc24ed9c, type: 3}
+  - {fileID: 7570181253141022452, guid: 9d6c2e678a28c0b4094de0d38fa030df, type: 3}
 --- !u!50 &-5166335317040045085
 Rigidbody2D:
   serializedVersion: 4

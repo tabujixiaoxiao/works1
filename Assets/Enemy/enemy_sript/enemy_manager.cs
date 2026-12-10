@@ -25,6 +25,7 @@ namespace ArenaDemo
         private float nextAttackTime = 0f;
         private Rigidbody2D rb;
         private Animator animator;
+        public GameObject dropPrefab;
 
         // 闪白相关
         private SpriteRenderer[] allRenderers;
@@ -167,9 +168,23 @@ namespace ArenaDemo
         private void SetColor(Color c) { foreach (var r in allRenderers) r.color = c; }
         private void RestoreColors() { for (int i = 0; i < allRenderers.Length; i++) allRenderers[i].color = originalColors[i]; }
 
+        [Header("随机掉落设置")]
+        public GameObject[] dropPrefabs; // 🌟 变成一个数组，可以放多个
+
         private void Die()
         {
-            RestoreColors();
+            // 1. 如果有配置掉落物，且数组里确实有东西
+            if (dropPrefabs != null && dropPrefabs.Length > 0)
+            {
+                // 🌟 核心：随机抽取一个索引
+                int randomIndex = Random.Range(0, dropPrefabs.Length);
+                GameObject chosenPrefab = dropPrefabs[randomIndex];
+
+                // 2. 生成选中的那个掉落物
+                ObjectPoolManager.Instance.Spawn<ItemDrop>(chosenPrefab, transform.position, Quaternion.identity);
+            }
+
+            // 3. 怪物自己回池
             ObjectPoolManager.Instance.Return(gameObject);
         }
     }
