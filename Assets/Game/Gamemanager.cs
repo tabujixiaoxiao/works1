@@ -27,9 +27,15 @@ namespace ArenaDemo
             if (victoryText != null) victoryText.gameObject.SetActive(false);
             if (gameOverText != null) gameOverText.gameObject.SetActive(false);
         }
+        public bool IsPaused { get; private set; } = false; // 🌟 新增：记录是否暂停
 
         private void Update()
         {
+            // 🌟 新增：无论是否游戏结束，按 ESC 都可以暂停/恢复（前提是游戏没结束）
+            if (!isGameOver && Input.GetKeyDown(KeyCode.Escape))
+            {
+                TogglePause();
+            }
             if (isGameOver)
             {
                 // 游戏结束后，只检测按 R 重开
@@ -97,6 +103,14 @@ namespace ArenaDemo
 
             // 2. 冻结时间（所有怪瞬间定格，玩家也不能再动）
             Time.timeScale = 0f;
+        }
+        public void TogglePause()
+        {
+            IsPaused = !IsPaused;
+            Time.timeScale = IsPaused ? 0f : 1f;
+
+            // 如果你需要，还可以在这里加一句：如果暂停了，就把玩家脚本禁用
+            // 但因为你 TimeScale = 0，玩家代码里的 Update 里如果用 Time.deltaTime 也会停，通常不需要额外禁用
         }
     }
 }

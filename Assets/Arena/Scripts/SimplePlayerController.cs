@@ -28,6 +28,10 @@ public class SimplePlayerController : MonoBehaviour
 
     void Update()
     {
+        if (GameManager.Instance != null && (GameManager.Instance.IsPaused || GameManager.Instance.isGameOver))
+        {
+            return;
+        }
         // 1. 检测鼠标左键
         if (isDead) return;
         if (Input.GetMouseButton(0) && Time.time >= nextFireTime)

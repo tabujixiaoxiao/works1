@@ -1,0 +1,9 @@
+﻿ID,Name,IconPath,MaxStack
+1,胶带,Icons/icon_cailiao_jiaodai,99
+2,麻绳,Icons/icon_cailiao_masheng,99
+3,木头,Icons/icon_cailiao_mutou,99
+4,生铁,Icons/icon_cailiao_shengtie,99
+5,羽毛,Icons/icon_cailiao_yumao,99
+6,羽毛箭,Icons/icon_danyao_yumaojian,99
+7,刀,Icons/icon_wuqi_dao,99
+8,铁皮弓,Icons/icon_wuqi_tiepigong,99

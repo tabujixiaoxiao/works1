@@ -57,6 +57,10 @@ namespace ArenaDemo
         // 每个渲染帧读取输入；暂停开关必须放在暂停返回之前，才能恢复游戏。
         void Update()
         {
+            if (GameManager.Instance != null && (GameManager.Instance.IsPaused || GameManager.Instance.isGameOver))
+            {
+                return;
+            }
             if (!TestInput)
             {
                 if (Input.GetKeyDown(KeyCode.Escape)) SetPaused(!Paused);
