@@ -10,6 +10,9 @@ namespace ArenaDemo
         public EnemyType enemyType;
         public float maxHealth = 10f;
         public float moveSpeed = 3f;
+        private float baseMaxHealth;
+        private float baseMoveSpeed;
+        private float baseMeleeDamage;
 
         [Header("攻击配置")]
         public float meleeDamage = 10f;
@@ -34,6 +37,9 @@ namespace ArenaDemo
 
         private void Awake()
         {
+            baseMaxHealth = maxHealth;
+            baseMoveSpeed = moveSpeed;
+            baseMeleeDamage = meleeDamage;
             rb = GetComponent<Rigidbody2D>();
             animator = GetComponentInChildren<Animator>();
             allRenderers = GetComponentsInChildren<SpriteRenderer>();
@@ -42,8 +48,12 @@ namespace ArenaDemo
                 originalColors[i] = allRenderers[i].color;
         }
 
+
         private void OnEnable()
         {
+            maxHealth = baseMaxHealth;
+            moveSpeed = baseMoveSpeed;
+            meleeDamage = baseMeleeDamage;
             currentHealth = maxHealth;
             flashTimer = 0f;
             RestoreColors();
@@ -53,6 +63,13 @@ namespace ArenaDemo
                 GameObject p = GameObject.FindGameObjectWithTag("Player");
                 if (p != null) playerTransform = p.transform;
             }
+        }
+        public void ApplyDifficulty(float multiplier)
+        {
+            maxHealth = baseMaxHealth * multiplier;
+            currentHealth = maxHealth; // 血量回满
+            moveSpeed = baseMoveSpeed * Mathf.Clamp(multiplier, 1f, 1.5f); // 移速最多涨1.5倍，不然太快了
+            meleeDamage = baseMeleeDamage * multiplier;
         }
 
         public void TakeDamage(float damage)

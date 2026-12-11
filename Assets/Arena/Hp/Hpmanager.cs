@@ -20,7 +20,10 @@ public class HUDController : MonoBehaviour
     {
         if (hpText != null)
         {
-            hpText.text = $"HP: {current} / {max}";
+            int displayCurrent = Mathf.CeilToInt(current);
+            int displayMax = Mathf.CeilToInt(max);
+
+            hpText.text = $"HP: {displayCurrent} / {displayMax}";
         }
     }
 

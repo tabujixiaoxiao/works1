@@ -72,9 +72,12 @@ namespace ArenaDemo
         {
             if (isGameOver) return;
             isGameOver = true;
-
             // 显示失败文本
-            if (gameOverText != null) gameOverText.gameObject.SetActive(true);
+            if (gameOverText != null)
+            {
+                Debug.Log("【通知 GameManager】准备弹出失败 UI");
+                gameOverText.gameObject.SetActive(true);
+            }
             EndGameAndPause();
         }
 
@@ -111,6 +114,14 @@ namespace ArenaDemo
 
             // 如果你需要，还可以在这里加一句：如果暂停了，就把玩家脚本禁用
             // 但因为你 TimeScale = 0，玩家代码里的 Update 里如果用 Time.deltaTime 也会停，通常不需要额外禁用
+        }
+        public float GetDifficultyMultiplier()
+        {
+            // 进度从 0 到 1 (开局是0，3分钟快结束时是1)
+            float progress = 1f - (timeRemaining / matchDuration);
+
+            // 难度从 1.0 倍涨到 3.0 倍（你可以自己调）
+            return 1f + (progress * 2f);
         }
     }
 }

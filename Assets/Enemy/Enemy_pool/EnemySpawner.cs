@@ -67,6 +67,8 @@ namespace ArenaDemo
 
                         if (enemy != null)
                         {
+                            float diff = GameManager.Instance.GetDifficultyMultiplier();
+                            enemy.ApplyDifficulty(diff);
                             activeEnemies.Add(enemy);
                         }
                     }
