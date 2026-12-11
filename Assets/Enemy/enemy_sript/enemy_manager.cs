@@ -184,6 +184,11 @@ namespace ArenaDemo
                 ObjectPoolManager.Instance.Spawn<ItemDrop>(chosenPrefab, transform.position, Quaternion.identity);
             }
 
+            if (EnemySpawner.Instance != null)
+            {
+                EnemySpawner.Instance.RemoveEnemy(this);
+            }
+
             // 3. 怪物自己回池
             ObjectPoolManager.Instance.Return(gameObject);
         }

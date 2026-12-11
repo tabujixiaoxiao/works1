@@ -73,7 +73,7 @@ public class SimplePlayerController : MonoBehaviour
 
         if (currentHealth <= 0)
         {
-            //Die();
+            Die();
         }
     }
     private void Die()

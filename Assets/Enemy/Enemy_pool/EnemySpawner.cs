@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,27 +6,41 @@ namespace ArenaDemo
 {
     public class EnemySpawner : MonoBehaviour
     {
-        [Header("Éú³ÉÉèÖÃ")]
-        // °Ñµ¥¸ö Prefab ¸Ä³ÉÁËÊı×é£¬Äã¿ÉÒÔ°Ñ 3 Ö»²»Í¬µÄ¹Ö¶¼ÍÏ½øÀ´
+        [Header("ç”Ÿæˆè®¾ç½®")]
+        // æŠŠå•ä¸ª Prefab æ”¹æˆäº†æ•°ç»„ï¼Œä½ å¯ä»¥æŠŠ 3 åªä¸åŒçš„æ€ªéƒ½æ‹–è¿›æ¥
         public GameObject[] enemyPrefabs;
         public float spawnInterval = 1f;
         public int maxEnemyCount = 40;
 
-        [Header("Éú³ÉÇøÓò")]
+        [Header("ç”ŸæˆåŒºåŸŸ")]
         public Vector2 spawnAreaMin;
         public Vector2 spawnAreaMax;
+        public static EnemySpawner Instance;
 
-        [Header("¼ì²é¿ÉÍ¨ĞĞ")]
+        [Header("æ£€æŸ¥å¯é€šè¡Œ")]
         public LayerMask wallMask;
         public float enemyRadius = 0.5f;
 
         private List<ArenaEnemy> activeEnemies = new List<ArenaEnemy>();
+        private void Awake()
+        {
+            // ğŸŒŸ åœ¨ Awake é‡Œèµ‹å€¼
+            Instance = this;
+        }
 
         private void Start()
         {
             StartCoroutine(SpawnRoutine());
         }
 
+        // å½“æ€ªç‰©æ­»äº¡æ—¶ï¼Œç”±æ€ªç‰©è°ƒç”¨æ­¤æ–¹æ³•ï¼ŒæŠŠæ€ªç‰©ä»å­˜æ´»åˆ—è¡¨ä¸­ç§»é™¤
+        public void RemoveEnemy(ArenaEnemy enemy)
+        {
+            if (activeEnemies.Contains(enemy))
+            {
+                activeEnemies.Remove(enemy);
+            }
+        }
         private IEnumerator SpawnRoutine()
         {
             while (true)
@@ -38,13 +52,13 @@ namespace ArenaDemo
                 Vector2 spawnPos = GetValidSpawnPosition();
                 if (spawnPos != Vector2.zero)
                 {
-                    // 1. È·±£Êı×éÀïÕæµÄÓĞ¶«Î÷
+                    // 1. ç¡®ä¿æ•°ç»„é‡ŒçœŸçš„æœ‰ä¸œè¥¿
                     if (enemyPrefabs != null && enemyPrefabs.Length > 0)
                     {
-                        // 2. Ëæ»ú´ÓÊı×éÀï³éÒ»¸ö¹ÖÎï Prefab
+                        // 2. éšæœºä»æ•°ç»„é‡ŒæŠ½ä¸€ä¸ªæ€ªç‰© Prefab
                         GameObject randomPrefab = enemyPrefabs[Random.Range(0, enemyPrefabs.Length)];
 
-                        // 3. ÓÃ³é³öÀ´µÄ Prefab È¥¶ÔÏó³ØÉú³É
+                        // 3. ç”¨æŠ½å‡ºæ¥çš„ Prefab å»å¯¹è±¡æ± ç”Ÿæˆ
                         ArenaEnemy enemy = ObjectPoolManager.Instance.Spawn<ArenaEnemy>(
                             randomPrefab,
                             spawnPos,
@@ -78,8 +92,8 @@ namespace ArenaDemo
         }
         public void StopSpawning()
         {
-            StopAllCoroutines(); // Ö±½ÓÍ£µôÉú³É¹ÖÎïµÄĞ­³Ì
-            Debug.Log("Ë¢¹ÖÒÑÍ£Ö¹£¡");
+            StopAllCoroutines(); // ç›´æ¥åœæ‰ç”Ÿæˆæ€ªç‰©çš„åç¨‹
+            Debug.Log("åˆ·æ€ªå·²åœæ­¢ï¼");
         }
     }
 }

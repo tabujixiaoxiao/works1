@@ -50,6 +50,7 @@ public class UIInventory : MonoBehaviour
     }
 
     // 刷新 UI 显示
+    // 在 UIInventory.cs 里
     private void RefreshUI()
     {
         if (InventoryManager.Instance == null) return;
@@ -58,21 +59,45 @@ public class UIInventory : MonoBehaviour
         {
             int id = InventoryManager.Instance.GetItemID(i);
             int amount = InventoryManager.Instance.GetItemAmount(i);
-            // 根据实际结构：根节点是背景，子物体 0 是 Name，子物体 1 是 Count
+
             Transform slotTransform = slotUIObjects[i].transform;
+
+            // 获取子物体组件
             TextMeshProUGUI nameText = slotTransform.GetChild(0).GetComponent<TextMeshProUGUI>();
             TextMeshProUGUI amountText = slotTransform.GetChild(1).GetComponent<TextMeshProUGUI>();
+
+            // 🌟 需要获取背景 Image 来显示图标
+            UnityEngine.UI.Image iconImage = slotTransform.GetComponent<UnityEngine.UI.Image>();
 
             if (id == 0) // 空格子
             {
                 nameText.text = "";
                 amountText.text = "";
+                if (iconImage != null) iconImage.sprite = null; // 清空图标
+                iconImage.color = new Color(1, 1, 1, 0); // 隐藏图标背景
             }
             else
             {
-                // 这里暂时写死名字，后面接入 ScriptableObject 配表后改成查表
-                nameText.text = id == 1 ? "金币" : "物品" + id;
-                amountText.text = amount.ToString();
+                // 🌟 核心：查表！
+                ItemData data = ItemDatabase.Instance.GetItem(id);
+
+                if (data != null)
+                {
+                    nameText.text = data.itemName;
+                    amountText.text = amount.ToString();
+
+                    // 🌟 显示图标
+                    if (iconImage != null)
+                    {
+                        iconImage.sprite = data.icon;
+                        iconImage.color = new Color(1, 1, 1, 1); // 显示图标（不透明）
+                    }
+                }
+                else
+                {
+                    nameText.text = "未知(ID:" + id + ")";
+                    amountText.text = amount.ToString();
+                }
             }
         }
     }

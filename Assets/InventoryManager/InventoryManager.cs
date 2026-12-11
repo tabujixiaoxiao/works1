@@ -58,44 +58,67 @@ public class InventoryManager : MonoBehaviour
     {
         if (id <= 0 || amount <= 0) return false;
 
-        // 1. 先补堆叠
-        for (int i = 0; i < maxSlots; i++)
-        {
-            if (itemIDs[i] == id && itemAmounts[i] < maxStackSize)
-            {
-                int space = maxStackSize - itemAmounts[i];
-                int addAmount = Mathf.Min(space, amount);
-                itemAmounts[i] += addAmount;
-                amount -= addAmount;
-                if (amount <= 0)
-                {
-                    OnInventoryChanged?.Invoke();
-                    SaveInventory(); // 存入数据库
-                    return true;
-                }
-            }
-        }
+        // 🌟 1. 从数据库读取该物品的配置（解决堆叠上限问题）
+        ItemData data = ItemDatabase.Instance != null ? ItemDatabase.Instance.GetItem(id) : null;
+        int itemMaxStack = data != null ? data.maxStack : 99; // 如果没查到，默认99
 
-        // 2. 占空格
+        // 🌟 2. 预判容量：先算算背包到底能不能装下这么多！
+        int totalSpace = 0;
         for (int i = 0; i < maxSlots; i++)
         {
             if (itemIDs[i] == 0)
             {
-                itemIDs[i] = id;
-                int addAmount = Mathf.Min(maxStackSize, amount);
-                itemAmounts[i] = addAmount;
+                totalSpace += itemMaxStack; // 空格子能装的最大数量
+            }
+            else if (itemIDs[i] == id)
+            {
+                totalSpace += (itemMaxStack - itemAmounts[i]); // 已有的同类物品还能装多少
+            }
+        }
+
+        // 🌟 3. 如果剩余空间不够，直接拒绝，防止“部分装入”刷物品！
+        if (totalSpace < amount)
+        {
+            return false;
+        }
+
+        // ==========================================
+        // 空间绝对够了，开始正式放入（拆分成两步，逻辑非常安全）
+        // ==========================================
+
+        // 4. 先补已有堆叠
+        for (int i = 0; i < maxSlots; i++)
+        {
+            if (itemIDs[i] == id && itemAmounts[i] < itemMaxStack)
+            {
+                int space = itemMaxStack - itemAmounts[i];
+                int addAmount = Mathf.Min(space, amount);
+                itemAmounts[i] += addAmount;
                 amount -= addAmount;
-                if (amount <= 0)
+                if (amount <= 0) break; // 放完了就跳出循环
+            }
+        }
+
+        // 5. 再占空格
+        if (amount > 0)
+        {
+            for (int i = 0; i < maxSlots; i++)
+            {
+                if (itemIDs[i] == 0)
                 {
-                    OnInventoryChanged?.Invoke();
-                    SaveInventory(); // 存入数据库
-                    return true;
+                    itemIDs[i] = id;
+                    int addAmount = Mathf.Min(itemMaxStack, amount);
+                    itemAmounts[i] = addAmount;
+                    amount -= addAmount;
+                    if (amount <= 0) break; // 放完了就跳出循环
                 }
             }
         }
 
+        // 🌟 6. 统一处理通知和存档（因为前面已经预判了容量，走到这里绝对是放进去的）
         OnInventoryChanged?.Invoke();
-        return false; // 满了
+        SaveInventory();
+        return true;
     }
 
     public void SaveInventory()
