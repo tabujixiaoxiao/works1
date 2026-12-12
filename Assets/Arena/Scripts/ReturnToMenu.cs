@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// 对局结束时返回菜单；R 仍由现有 GameManager 处理。
+// 对局结束后调用 SceneManager.LoadScene() 返回主菜单。
 public sealed class ReturnToMenu : MonoBehaviour
 {
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]

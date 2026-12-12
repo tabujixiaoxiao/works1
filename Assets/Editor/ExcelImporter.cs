@@ -13,13 +13,13 @@ public class ExcelImporter : Editor
 
         string[] lines = File.ReadAllLines(csvPath);
 
-        // 确保你的 Resources 下有一个 ItemDatabase 资产
+        // 调用 Resources.Load() 读取 ItemDatabase 配置。
         ItemDatabase db = Resources.Load<ItemDatabase>("ItemDatabase");
         if (db == null) { Debug.LogError("找不到ItemDatabase资产！"); return; }
 
         db.allItems.Clear();
 
-        for (int i = 1; i < lines.Length; i++) // 跳过表头
+        for (int i = 1; i < lines.Length; i++) // 跳过 CSV 表头并逐行解析物品。
         {
             if (string.IsNullOrWhiteSpace(lines[i])) continue;
             string[] cols = lines[i].Split(',');
@@ -29,10 +29,10 @@ public class ExcelImporter : Editor
             newItem.itemName = cols[1];
             newItem.maxStack = int.Parse(cols[3]);
 
-            // 自动加载图标
+            // 调用 Resources.Load() 加载物品图标。
             newItem.icon = Resources.Load<Sprite>(cols[2]);
 
-            // 存成 SO 资产
+            // 调用 AssetDatabase.CreateAsset() 创建物品配置资源。
             string savePath = $"Assets/Resources/Items/Item_{newItem.itemID}.asset";
             AssetDatabase.CreateAsset(newItem, savePath);
             db.allItems.Add(newItem);

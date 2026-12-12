@@ -18,20 +18,20 @@ namespace ArenaDemo
         {
             isEnemyBullet = fromEnemy;
 
-            // 1. 强行唤醒
+            // 调用 Rigidbody2D.WakeUp() 唤醒子弹刚体。
             rb.WakeUp();
 
-            // 2. 核心：让子弹的旋转角度对准它的飞行方向！
+            // 根据飞行方向设置子弹朝向。
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             transform.rotation = Quaternion.Euler(0, 0, angle);
 
-            // 3. 给速度
+            // 按发射方向和速度设置刚体速度。
             rb.velocity = direction * speed;
 
         }
         void Update()
         {
-            // 一直朝着自己的前方飞
+            // 调用 Transform.Translate() 沿子弹本地横轴移动。
             transform.Translate(Vector3.right * speed * Time.deltaTime);
         }
 
@@ -39,15 +39,15 @@ namespace ArenaDemo
         {
             if (other.gameObject.layer == LayerMask.NameToLayer("ArenaSolid") || other.CompareTag("Enemy"))
             {
-                // 回收子弹
-                // 如果撞到的是敌人
-                if (other.CompareTag("Enemy")) // 记得给你的怪物Prefab打上 "Enemy" 标签
+                // 处理子弹命中障碍或怪物后的回收。
+                // 根据 Enemy 标签判断命中对象。
+                if (other.CompareTag("Enemy")) // 进入怪物命中处理。
                 {
-                    // 获取怪物身上的脚本，调用扣血方法
+                    // 获取命中对象的 ArenaEnemy 组件。
                     ArenaEnemy enemy = other.GetComponent<ArenaEnemy>();
                     if (enemy != null)
                     {
-                        enemy.TakeDamage(damage); // 造成伤害
+                        enemy.TakeDamage(damage); // 调用 ArenaEnemy.TakeDamage() 结算伤害。
                     }
                 }
 
@@ -55,7 +55,7 @@ namespace ArenaDemo
             }
             else if (isEnemyBullet && other.CompareTag("Player"))
             {
-                // 敌人的子弹打玩家
+                // 调用 SimplePlayerController.TakeDamage() 扣血并调用 ObjectPoolManager.Return() 回收敌方子弹。
                 Debug.Log("玩家被射中啦！");
                 other.GetComponent<SimplePlayerController>().TakeDamage(damage);
                 ObjectPoolManager.Instance.Return(gameObject);

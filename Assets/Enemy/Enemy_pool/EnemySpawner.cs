@@ -7,7 +7,7 @@ namespace ArenaDemo
     public class EnemySpawner : MonoBehaviour
     {
         [Header("生成设置")]
-        // 把单个 Prefab 改成了数组，你可以把 3 只不同的怪都拖进来
+        // 保存参与随机生成的怪物预制体。
         public GameObject[] enemyPrefabs;
         public float spawnInterval = 1f;
         public int maxEnemyCount = 40;
@@ -25,7 +25,7 @@ namespace ArenaDemo
         public int ActiveEnemyCount => activeEnemies.Count;
         private void Awake()
         {
-            // 🌟 在 Awake 里赋值
+            // 注册 EnemySpawner 实例。
             Instance = this;
         }
 
@@ -34,7 +34,7 @@ namespace ArenaDemo
             if (StressTest.TargetCount == 0) StartCoroutine(SpawnRoutine());
         }
 
-        // 当怪物死亡时，由怪物调用此方法，把怪物从存活列表中移除
+        // 供 ArenaEnemy.Die() 调用，从存活列表移除怪物。
         public void RemoveEnemy(ArenaEnemy enemy)
         {
             if (activeEnemies.Contains(enemy))
@@ -53,13 +53,13 @@ namespace ArenaDemo
                 Vector2 spawnPos = GetValidSpawnPosition();
                 if (spawnPos != Vector2.zero)
                 {
-                    // 1. 确保数组里真的有东西
+                    // 检查可用的怪物预制体。
                     if (enemyPrefabs != null && enemyPrefabs.Length > 0)
                     {
-                        // 2. 随机从数组里抽一个怪物 Prefab
+                        // 调用 Random.Range() 随机选择怪物类型。
                         GameObject randomPrefab = enemyPrefabs[Random.Range(0, enemyPrefabs.Length)];
 
-                        // 3. 用抽出来的 Prefab 去对象池生成
+                        // 调用 ObjectPoolManager.Spawn() 生成怪物，再调用 ArenaEnemy.ApplyDifficulty() 设置难度。
                         ArenaEnemy enemy = ObjectPoolManager.Instance.Spawn<ArenaEnemy>(
                             randomPrefab,
                             spawnPos,
@@ -77,7 +77,7 @@ namespace ArenaDemo
             }
         }
 
-        // 压测复用原来的怪物和对象池，尽量避开墙与玩家。
+        // 为 StressTest 提供避开墙体和玩家的怪物生成入口。
         public bool SpawnStressEnemy()
         {
             if (enemyPrefabs == null || enemyPrefabs.Length == 0 || ObjectPoolManager.Instance == null) return false;
@@ -116,7 +116,7 @@ namespace ArenaDemo
         }
         public void StopSpawning()
         {
-            StopAllCoroutines(); // 直接停掉生成怪物的协程
+            StopAllCoroutines(); // 调用 StopAllCoroutines() 停止刷怪。
             Debug.Log("刷怪已停止！");
         }
     }

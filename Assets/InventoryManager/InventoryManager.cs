@@ -12,7 +12,7 @@ public class InventoryManager : MonoBehaviour
     public int maxSlots = 30;
     public int maxStackSize = 99;
 
-    // 内存数据
+    // 保存各格子的物品编号和数量。
     private int[] itemIDs;
     private int[] itemAmounts;
 
@@ -33,17 +33,17 @@ public class InventoryManager : MonoBehaviour
 
     private void Start()
     {
-        // 数据库路径（测试题指定路径）
+        // 设置 Backpack.db 的持久化路径。
         dbPath = "URI=file:" + Path.Combine(Application.persistentDataPath, "Backpack.db");
 
         if (testInventory)
         {
-            // 使用现有物品和升级等级参加压测；首次没有存档时使用空背包。
+            // 压测时只读加载已有存档，无存档时初始化空背包。
             if (!File.Exists(Path.Combine(Application.persistentDataPath, "Backpack.db"))) { IsReady = true; return; }
             dbPath += ";Read Only=True;FailIfMissing=True";
         }
         else CreateTable();
-        LoadInventory(); // 启动时读取
+        LoadInventory(); // 调用 LoadInventory() 恢复背包格子数据。
         LoadUpgrades();
         IsReady = true;
     }
@@ -55,7 +55,7 @@ public class InventoryManager : MonoBehaviour
             conn.Open();
             using (var cmd = conn.CreateCommand())
             {
-                // 包含测试题要求的：格子编号、物品ID、数量、版本
+                // 创建保存格子索引、物品编号、数量和版本的 Inventory 表。
                 cmd.CommandText = @"CREATE TABLE IF NOT EXISTS Inventory (
                                     SlotIndex INTEGER PRIMARY KEY, 
                                     ItemID INTEGER, 
@@ -70,35 +70,33 @@ public class InventoryManager : MonoBehaviour
     {
         if (testInventory || id <= 0 || amount <= 0) return false;
 
-        // 🌟 1. 从数据库读取该物品的配置（解决堆叠上限问题）
+        // 调用 ItemDatabase.GetItem() 查询物品堆叠上限。
         ItemData data = ItemDatabase.Instance != null ? ItemDatabase.Instance.GetItem(id) : null;
-        int itemMaxStack = data != null ? data.maxStack : 99; // 如果没查到，默认99
+        int itemMaxStack = data != null ? data.maxStack : 99; // 缺少配置时使用默认堆叠上限 99。
 
-        // 🌟 2. 预判容量：先算算背包到底能不能装下这么多！
+        // 统计当前物品可用的背包容量。
         int totalSpace = 0;
         for (int i = 0; i < maxSlots; i++)
         {
             if (itemIDs[i] == 0)
             {
-                totalSpace += itemMaxStack; // 空格子能装的最大数量
+                totalSpace += itemMaxStack; // 累加空格可容纳的数量。
             }
             else if (itemIDs[i] == id)
             {
-                totalSpace += (itemMaxStack - itemAmounts[i]); // 已有的同类物品还能装多少
+                totalSpace += (itemMaxStack - itemAmounts[i]); // 累加同类物品剩余的堆叠空间。
             }
         }
 
-        // 🌟 3. 如果剩余空间不够，直接拒绝，防止“部分装入”刷物品！
+        // 容量不足时拒绝本次入包。
         if (totalSpace < amount)
         {
             return false;
         }
 
-        // ==========================================
-        // 空间绝对够了，开始正式放入（拆分成两步，逻辑非常安全）
-        // ==========================================
+        // 按已有堆叠和空格的顺序分配物品。
 
-        // 4. 先补已有堆叠
+        // 优先补充未满的同类物品堆叠。
         for (int i = 0; i < maxSlots; i++)
         {
             if (itemIDs[i] == id && itemAmounts[i] < itemMaxStack)
@@ -107,11 +105,11 @@ public class InventoryManager : MonoBehaviour
                 int addAmount = Mathf.Min(space, amount);
                 itemAmounts[i] += addAmount;
                 amount -= addAmount;
-                if (amount <= 0) break; // 放完了就跳出循环
+                if (amount <= 0) break; // 分配完成后结束堆叠遍历。
             }
         }
 
-        // 5. 再占空格
+        // 将剩余物品分配到空格。
         if (amount > 0)
         {
             for (int i = 0; i < maxSlots; i++)
@@ -122,12 +120,12 @@ public class InventoryManager : MonoBehaviour
                     int addAmount = Mathf.Min(itemMaxStack, amount);
                     itemAmounts[i] = addAmount;
                     amount -= addAmount;
-                    if (amount <= 0) break; // 放完了就跳出循环
+                    if (amount <= 0) break; // 分配完成后结束空格遍历。
                 }
             }
         }
 
-        // 🌟 6. 统一处理通知和存档（因为前面已经预判了容量，走到这里绝对是放进去的）
+        // 触发 OnInventoryChanged 事件并调用 SaveInventory() 保存背包。
         OnInventoryChanged?.Invoke();
         SaveInventory();
         return true;
@@ -159,7 +157,7 @@ public class InventoryManager : MonoBehaviour
 
     public void LoadInventory()
     {
-        // 清空内存
+        // 读取存档前重置内存中的格子数据。
         for (int i = 0; i < maxSlots; i++) { itemIDs[i] = 0; itemAmounts[i] = 0; }
 
         using (var conn = new SqliteConnection(dbPath))
@@ -186,7 +184,7 @@ public class InventoryManager : MonoBehaviour
             }
         }
         Debug.Log("【SQLite】背包已从本地恢复！");
-        OnInventoryChanged?.Invoke(); // 刷新 UI
+        OnInventoryChanged?.Invoke(); // 触发 OnInventoryChanged 事件通知 UIInventory 刷新。
     }
 
     public int GetItemID(int slotIndex) => itemIDs[slotIndex];
@@ -228,7 +226,7 @@ public class InventoryManager : MonoBehaviour
         return count;
     }
 
-    // 升级与扣材料一次提交，失败时原内存和数据库均保持不变。
+    // 调用 CountItem() 核对材料，在同一事务中扣除材料并保存升级等级。
     public string TryUpgrade(int kind)
     {
         if (testInventory) return "压测中不能升级";
@@ -279,6 +277,6 @@ public class InventoryManager : MonoBehaviour
 
     private void OnApplicationQuit()
     {
-        if (IsReady) SaveInventory(); // 读取成功后才保存，避免加载失败时覆盖旧背包
+        if (IsReady) SaveInventory(); // 背包初始化完成后调用 SaveInventory() 保存数据。
     }
 }

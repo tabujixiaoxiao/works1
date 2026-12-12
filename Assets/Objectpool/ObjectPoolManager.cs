@@ -5,10 +5,10 @@ namespace ArenaDemo
 {
     public class ObjectPoolManager : MonoBehaviour
     {
-        // 全局单例，方便任何地方调用
+        // 提供对象池的全局访问入口。
         public static ObjectPoolManager Instance { get; private set; }
 
-        // 字典：Key是预制体，Value是对应的队列
+        // 按预制体分别保存可复用对象队列。
         private Dictionary<GameObject, Queue<GameObject>> poolDict = new Dictionary<GameObject, Queue<GameObject>>();
 
         private void Awake()
@@ -19,13 +19,11 @@ namespace ArenaDemo
                 return;
             }
             Instance = this;
-            // 切换场景时不销毁（根据你的需求，如果你只有一个场景可以不写）
+            // 调用 DontDestroyOnLoad() 跨场景保留对象池管理器。
             DontDestroyOnLoad(gameObject);
         }
 
-        /// <summary>
-        /// 从池子里获取对象（泛型版，直接返回组件，免去外部 GetComponent）
-        /// </summary>
+        // 调用 Spawn<T>() 获取对象并返回指定组件。
         public T Spawn<T>(GameObject prefab, Vector3 position, Quaternion rotation) where T : Component
         {
             if (prefab == null) return null;
@@ -37,13 +35,13 @@ namespace ArenaDemo
 
             GameObject objToSpawn;
 
-            // 清除切换场景时已销毁的池内对象。
+            // 移除队列中已经销毁的对象。
             while (poolDict[prefab].Count > 0 && poolDict[prefab].Peek() == null)
                 poolDict[prefab].Dequeue();
 
             if (poolDict[prefab].Count > 0)
             {
-                // 池子有存货，拿出来激活
+                // 从队列取出对象，设置位置和朝向后激活。
                 objToSpawn = poolDict[prefab].Dequeue();
                 objToSpawn.transform.position = position;
                 objToSpawn.transform.rotation = rotation;
@@ -51,22 +49,20 @@ namespace ArenaDemo
             }
             else
             {
-                // 池子没存货，实例化一个新的，并打上“身份证”
+                // 调用 Instantiate() 创建对象并通过 PoolItem 记录来源预制体。
                 objToSpawn = Instantiate(prefab, position, rotation);
                 var poolItem = objToSpawn.AddComponent<PoolItem>();
                 poolItem.originalPrefab = prefab;
             }
 
-            // 通知物体被取出来了
+            // 调用 PoolItem.OnSpawn() 通知对象已取出。
             var item = objToSpawn.GetComponent<PoolItem>();
             if (item != null) item.OnSpawn();
 
             return objToSpawn.GetComponent<T>();
         }
 
-        /// <summary>
-        /// 将对象回收进池子
-        /// </summary>
+        // 调用 Return() 将对象放回对应预制体的队列。
         public void Return(GameObject obj)
         {
             if (obj == null) return;
@@ -79,32 +75,28 @@ namespace ArenaDemo
                 return;
             }
 
-            // 通知物体被回收了（重置状态，比如清空速度等）
+            // 调用 PoolItem.OnDespawn() 通知对象即将回收。
             item.OnDespawn();
 
-            // 隐藏并放回队列
+            // 停用对象并加入复用队列。
             obj.SetActive(false);
             poolDict[item.originalPrefab].Enqueue(obj);
         }
     }
 
-    /// <summary>
-    /// 所有需要池化的物体身上会自动挂载这个辅助组件
-    /// </summary>
+    // 通过 PoolItem 记录池化对象所属的预制体。
     public class PoolItem : MonoBehaviour
     {
         [HideInInspector] public GameObject originalPrefab;
 
-        // 这个物体被从池子拿出来时调用
+        // 提供 ObjectPoolManager.Spawn() 调用的出池回调。
         public void OnSpawn()
         {
-            // 留给具体的子类重写或者使用事件，基础版留空即可
         }
 
-        // 这个物体被回收进池子时调用
+        // 提供 ObjectPoolManager.Return() 调用的回收回调。
         public void OnDespawn()
         {
-            // 留给具体的子类重写或者使用事件，基础版留空即可
         }
     }
 }

@@ -5,31 +5,31 @@ using UnityEngine;
 public class SimplePlayerController : MonoBehaviour
 {
     [Header("Bullet Setup")]
-    public GameObject bulletPrefab; // 在面板里把你的 Cube 拖进来
-    public Transform firePoint;     // 枪口位置（可以在玩家下面建个空物体当枪口）
-    public float fireRate = 0.1f;   // 射速（每0.1秒一发）
+    public GameObject bulletPrefab; // 指定 ObjectPoolManager.Spawn() 使用的子弹预制体。
+    public Transform firePoint;     // 指定子弹生成位置。
+    public float fireRate = 0.1f;   // 设置连续射击的时间间隔。
 
     private float nextFireTime = 0f;
-    private Camera mainCamera;      // 用于让子弹朝向鼠标
+    private Camera mainCamera;      // 提供鼠标坐标转换使用的相机。
     [Header("玩家属性")]
     public float maxHealth = 100f;
     private float currentHealth;
     public event Action<float, float> OnHealthChanged;
-    public bool isDead = false; // 🌟 新增：死亡标记
+    public bool isDead = false; // 记录玩家的死亡状态。
 
 
     void Start()
     {
         mainCamera = Camera.main;
         currentHealth = maxHealth;
-        // 游戏开始时，把初始血量通知给 UI
+        // 触发 OnHealthChanged 事件更新初始血量显示。
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
         StartCoroutine(ApplySavedHealth());
     }
 
     private System.Collections.IEnumerator ApplySavedHealth()
     {
-        // 等待场景中的背包从 SQLite 读取升级等级。
+        // 等待 InventoryManager 加载完成后应用 PlayerStats.HealthBonus。
         while (InventoryManager.Instance != null && !InventoryManager.Instance.IsReady)
             yield return null;
         maxHealth += PlayerStats.HealthBonus;
@@ -43,7 +43,7 @@ public class SimplePlayerController : MonoBehaviour
         {
             return;
         }
-        // 1. 检测鼠标左键
+        // 过滤死亡状态和指针位于界面上的射击输入。
         if (isDead || (UnityEngine.EventSystems.EventSystem.current != null && UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject())) return;
         if (Input.GetMouseButton(0) && Time.time >= nextFireTime)
         {
@@ -52,28 +52,28 @@ public class SimplePlayerController : MonoBehaviour
         }
     }
 
-    // 假设你检测到鼠标左键按下了
+    // 调用 Shoot() 生成玩家子弹并设置伤害。
     void Shoot()
     {
-        // 1. 获取鼠标方向
+        // 调用 Camera.ScreenToWorldPoint() 将鼠标位置转换到世界坐标。
         Vector3 mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
         mousePos.z = 0;
         Vector2 shootDir = (mousePos - firePoint.position).normalized;
 
-        // 2. 计算子弹的旋转角度（重点：让子弹头对准鼠标）
-        // 2D 游戏里，计算朝向通常用 Atan2 算出角度，再转成四元数
+        // 计算枪口到鼠标的射击方向。
+        // 调用 Mathf.Atan2() 计算子弹旋转角度。
         float angle = Mathf.Atan2(shootDir.y, shootDir.x) * Mathf.Rad2Deg;
         Quaternion bulletRotation = Quaternion.Euler(0, 0, angle);
 
-        // 3. 从对象池拿子弹，传入计算好的角度
+        // 调用 ObjectPoolManager.Spawn() 获取 ArenaBullet。
         ArenaBullet bullet = ObjectPoolManager.Instance.Spawn<ArenaBullet>(
             bulletPrefab,
             firePoint.position,
-            bulletRotation // 这里改成了计算好的角度
+            bulletRotation // 设置子弹初始朝向。
         );
         if (bullet != null)
         {
-            // 对象池每次取出时重置玩家伤害，避免重复叠加。
+            // 根据预制体基础伤害和 PlayerStats.AttackBonus 设置本次伤害。
             ArenaBullet template = bulletPrefab.GetComponent<ArenaBullet>();
             if (template != null) bullet.damage = template.damage + PlayerStats.AttackBonus;
         }
@@ -81,14 +81,18 @@ public class SimplePlayerController : MonoBehaviour
     public void TakeDamage(float damage)
     {
         if (currentHealth <= 0) return;
-        if (StressTest.TargetCount > 0 && StressTest.ProtectPlayer) return; // 压测保护只在测试模式生效
+        if (StressTest.TargetCount > 0 && StressTest.ProtectPlayer) return; // 启用压测保护时跳过伤害结算。
         ArenaPlayer arenaPlayer = GetComponent<ArenaPlayer>();
         if (arenaPlayer != null && arenaPlayer.IsInvincible) return;
 
         currentHealth -= damage;
-        currentHealth = Mathf.Max(0, currentHealth); // 防止血量变成负数
+        currentHealth = Mathf.Max(0, currentHealth); // 将生命值下限设为零。
 
-        // 广播事件（告诉所有监听者，血量变了）
+        // 调用 CameraShake.Shake() 播放受击震动。
+        if (damage > 0 && CameraShake.Instance != null)
+            CameraShake.Instance.Shake(0.22f, 0.25f);
+
+        // 触发 OnHealthChanged 事件通知 HUDController 更新血量。
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
 
         if (currentHealth <= 0)
@@ -101,10 +105,10 @@ public class SimplePlayerController : MonoBehaviour
         isDead = true;
         Debug.Log("玩家死亡！");
 
-        // 停止移动
+        // 清零玩家刚体速度。
         GetComponent<Rigidbody2D>().velocity = Vector2.zero;
 
-        // 🌟 通知 GameManager 游戏结束
+        // 调用 GameManager.GameOver() 结束对局。
         if (GameManager.Instance != null)
         {
             GameManager.Instance.GameOver();

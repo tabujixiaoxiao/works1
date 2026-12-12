@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Collections;
 
 namespace ArenaDemo
 {
@@ -7,49 +6,33 @@ namespace ArenaDemo
     {
         public static CameraShake Instance { get; private set; }
 
-        private Vector3 originalPos; // ¼ÇÂ¼Ïà»úµÄ³õÊ¼Î»ÖÃ
-        private Coroutine shakeCoroutine;
+        float startTime;
+        float shakeDuration;
+        float strength;
 
-        private void Awake()
+        void Awake() { Instance = this; }
+
+        void OnDestroy()
         {
-            if (Instance != null && Instance != this) { Destroy(gameObject); return; }
-            Instance = this;
-            originalPos = transform.localPosition;
+            if (Instance == this) Instance = null;
         }
 
-        /// <summary>
-        /// ´¥·¢ÆÁÄ»¶¶¶¯
-        /// </summary>
-        /// <param name="duration">¶¶¶¯³ÖÐøÊ±¼ä£¨Ãë£©</param>
-        /// <param name="magnitude">¶¶¶¯Ç¿¶È£¨Æ«ÒÆ¾àÀë£©</param>
+        // è®°å½•éœ‡åŠ¨èµ·å§‹æ—¶é—´ã€æŒç»­æ—¶é—´å’Œå¼ºåº¦ã€‚
         public void Shake(float duration = 0.2f, float magnitude = 0.2f)
         {
-            // Èç¹ûÖ®Ç°ÒÑ¾­ÔÚ¶¶ÁË£¬ÏÈ´ò¶Ï£¬ÖØÐÂ¿ªÊ¼
-            if (shakeCoroutine != null) StopCoroutine(shakeCoroutine);
-            shakeCoroutine = StartCoroutine(ShakeRoutine(duration, magnitude));
+            startTime = Time.time;
+            shakeDuration = duration;
+            strength = magnitude;
         }
 
-        private IEnumerator ShakeRoutine(float duration, float magnitude)
+        // ä¸º ArenaCamera.LateUpdate() æä¾›éšæ—¶é—´è¡°å‡çš„é•œå¤´åç§»ã€‚
+        public Vector3 GetOffset()
         {
-            float elapsed = 0.0f;
+            float elapsed = Time.time - startTime;
+            if (elapsed >= shakeDuration) return Vector3.zero;
 
-            while (elapsed < duration)
-            {
-                // ÔÚ (-1, 1) Ö®¼äËæ»úÉú³ÉÆ«ÒÆÁ¿
-                float x = Random.Range(-1f, 1f) * magnitude;
-                float y = Random.Range(-1f, 1f) * magnitude;
-
-                // ¸üÐÂÏà»úÎ»ÖÃ£¨Ê¹ÓÃ unscaledDeltaTime£¬ÕâÑù¼´Ê¹ÓÎÏ·ÔÝÍ£»òÕß×Óµ¯Ê±¼ä£¬¾µÍ·Ò²ÄÜÕý³£¶¶£©
-                transform.localPosition = new Vector3(originalPos.x + x, originalPos.y + y, originalPos.z);
-
-                elapsed += Time.unscaledDeltaTime;
-
-                yield return null; // µÈ´ýÏÂÒ»Ö¡
-            }
-
-            // ¶¶¶¯½áÊø£¬Ç¿ÐÐ¹éÎ»
-            transform.localPosition = originalPos;
-            shakeCoroutine = null;
+            float amplitude = strength * (1f - elapsed / shakeDuration);
+            return new Vector3(Mathf.Cos(elapsed * 105f), Mathf.Sin(elapsed * 80f), 0f) * amplitude;
         }
     }
 }

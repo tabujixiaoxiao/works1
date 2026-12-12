@@ -8,16 +8,16 @@ namespace ArenaDemo
         public static FlowFieldManager Instance { get; private set; }
 
         [Header("网格设置")]
-        public float cellSize = 1f; // 每个格子的大小（1米）
-        public Vector2 gridSize = new Vector2(40, 30); // 地图总格子数 (宽x高)
-        public Vector2 originPosition = new Vector2(-20, -15); // 网格左下角的世界坐标
-        public LayerMask wallMask; // 墙的图层 (ArenaSolid)
+        public float cellSize = 1f; // 设置流场网格的单格边长。
+        public Vector2 gridSize = new Vector2(40, 30); // 设置网格覆盖范围。
+        public Vector2 originPosition = new Vector2(-20, -15); // 指定 WorldToGrid() 使用的网格原点。
+        public LayerMask wallMask; // 设置障碍物检测图层。
 
         private int width;
         private int height;
-        public Transform playerTransform; // 直接在 Inspector 里把 Player 拖进来
+        public Transform playerTransform; // 指定流场追踪的玩家目标。
 
-        // 1×1 的怪物会转身，用半对角线给墙角留出空间。
+        // 设置检测墙角通行空间的半径。
         private const float BodyRadius = 0.71f;
         private bool[,] walkable;
         private bool[,] reached;
@@ -42,7 +42,7 @@ namespace ArenaDemo
 
         private void Start()
         {
-            // 竞技场墙体固定，只在开局检测一次。
+            // 调用 Physics2D.OverlapCircle() 缓存各网格的通行状态。
             Physics2D.SyncTransforms();
             for (int x = 0; x < width; x++)
                 for (int y = 0; y < height; y++)
@@ -56,7 +56,7 @@ namespace ArenaDemo
             if (playerTransform == null) return;
             Vector2 target = playerTransform.position;
             Vector2Int goal = WorldToGrid(target);
-            // 玩家可以比怪物更贴近墙，选择同侧最近的可走格作为终点。
+            // 玩家所在格不可通行时调用 FindOpenNeighbor() 选择邻近终点。
             if (!IsOpen(goal) && !FindOpenNeighbor(target, false, out goal)) return;
             queue.Clear();
             queue.Enqueue(goal);
@@ -70,7 +70,7 @@ namespace ArenaDemo
                 {
                     Vector2Int next = cell + step;
                     if (!IsOpen(next) || reached[next.x, next.y]) continue;
-                    // 斜行时两侧必须同时畅通，避免贴墙抄近路。
+                    // 检查斜向路径两侧网格的通行状态。
                     if (step.x != 0 && step.y != 0 &&
                         (!walkable[next.x, cell.y] || !walkable[cell.x, next.y])) continue;
                     reached[next.x, next.y] = true;
@@ -85,7 +85,7 @@ namespace ArenaDemo
             Vector2Int cell = WorldToGrid(position);
             if (!IsOpen(cell))
             {
-                // 偶尔会刷在贴墙位置，先走回同侧可达的格子。
+                // 调用 FindOpenNeighbor() 引导贴墙怪物回到可达网格。
                 if (!FindOpenNeighbor(position, true, out Vector2Int exit)) return Vector2.zero;
                 return (Center(exit) - position).normalized;
             }
@@ -94,7 +94,7 @@ namespace ArenaDemo
             if (next == cell) return ((Vector2)playerTransform.position - position).normalized;
             Vector2 center = Center(cell);
             Vector2 destination = Center(next);
-            // 入弯时先靠近路线中心，避免刚跨格就提前切向墙角。
+            // 计算横向偏移，引导偏离路线的怪物回到格子中心。
             Vector2 axis = (destination - center).normalized;
             Vector2 offset = position - center;
             if ((offset - Vector2.Dot(offset, axis) * axis).sqrMagnitude > 0.01f * cellSize * cellSize)

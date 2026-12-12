@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using ArenaDemo;
 
-// 压测只记录真实数据；玩家死亡或中途退出时标记为未完成。
+// 记录压测帧时间和完成状态，调用 Save() 导出报告。
 public class StressTest : MonoBehaviour
 {
     public static int TargetCount;
@@ -52,7 +52,7 @@ public class StressTest : MonoBehaviour
         if (game.isGameOver) { Save(false, "玩家死亡或对局结束"); return; }
         if (Time.timeScale == 0) return;
 
-        // 每帧最多补 20 只，避免一次生成全部对象造成长时间卡顿。
+        // 每帧调用 EnemySpawner.SpawnStressEnemy() 最多补充 20 只怪物。
         int attempts = 0;
         while (spawner.ActiveEnemyCount < TargetCount && attempts++ < 20)
             if (!spawner.SpawnStressEnemy()) break;

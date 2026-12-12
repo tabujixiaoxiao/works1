@@ -1,21 +1,21 @@
 using UnityEngine;
-using TMPro; // 使用 TextMeshPro 需要这个命名空间
+using TMPro; // 引入血量文本使用的 TMPro 类型。
 
 public class HUDController : MonoBehaviour
 {
-    public TextMeshProUGUI hpText; // 在面板里把 HPText 拖进来
-    public SimplePlayerController player; // 在面板里把玩家拖进来
+    public TextMeshProUGUI hpText; // 显示当前生命和最大生命。
+    public SimplePlayerController player; // 引用提供血量事件的 SimplePlayerController。
 
     void Start()
     {
-        // 订阅玩家的血量变化事件
+        // 订阅 SimplePlayerController.OnHealthChanged 事件。
         if (player != null)
         {
             player.OnHealthChanged += UpdateHPUI;
         }
     }
 
-    // 当玩家血量变化时，自动调用这个方法
+    // 调用 UpdateHPUI() 更新血量文本。
     private void UpdateHPUI(float current, float max)
     {
         if (hpText != null)
@@ -27,7 +27,7 @@ public class HUDController : MonoBehaviour
         }
     }
 
-    // 销毁时取消订阅，防止内存泄漏
+    // 取消血量事件订阅。
     private void OnDestroy()
     {
         if (player != null)

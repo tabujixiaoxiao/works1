@@ -10,31 +10,30 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 
-// 编辑器专用工具，放在 Editor 目录，因此不会作为玩法代码进入客户端。
-// 负责生成一次初始场景、绑定组件引用，以及构建 Windows 试玩版本。
+// 实现竞技场场景生成和 Windows 客户端构建。
+// 调用 Setup() 创建场景，调用 Build() 打包。
 [InitializeOnLoad]
 public static class DayOneTools
 {
     const string Root = "Assets/Arena";
     const string ScenePath = Root + "/Scenes/Arena.unity";
-    // 一次性本地请求文件：支持 setup、build、setup-build；没有文件时不执行工作。
+    // 指定编辑器任务请求文件。
     const string RequestPath = "Library/day1-request.txt";
     static Sprite white;
     static Material spriteMaterial;
     static Transform environment;
     static double nextPoll;
 
-    // 脚本域加载时注册编辑器轮询；执行主体仍等待显式菜单操作或请求文件。
+    // 注册 Poll() 轮询构建请求。
     static DayOneTools() { EditorApplication.update += Poll; }
-    // 最多每秒检查一次，编译、导入和播放期间不开始任务。
-    // 调用方应先让 Unity 完成资源刷新；这些状态判断不会主动导入磁盘上的新脚本。
+    // 限制检查频率并跳过编译、导入和播放阶段。
     static void Poll()
     {
         if (EditorApplication.timeSinceStartup < nextPoll || EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode) return;
         nextPoll = EditorApplication.timeSinceStartup + 1;
         if (!File.Exists(RequestPath)) return;
         string request = File.ReadAllText(RequestPath).Trim();
-        // 先消费请求再执行，防止下一次更新重复创建场景或重复打包。
+        // 删除已读取的任务请求。
         File.Delete(RequestPath);
         try
         {
@@ -50,7 +49,7 @@ public static class DayOneTools
         }
     }
 
-    // 只用于首次生成：已有场景或当前场景未保存时拒绝执行，避免覆盖工作。
+    // 检查场景文件和未保存的修改。
     [MenuItem("Arena/Day One/1 - Create Scene (only if missing)")]
     public static void Setup()
     {
@@ -60,7 +59,7 @@ public static class DayOneTools
         foreach (string directory in new[] { "Scenes", "Art", "Config", "Prefabs" }) Directory.CreateDirectory(Root + "/" + directory);
         AssetDatabase.Refresh();
 
-        // 生成 1×1 世界单位的白色 Sprite，用颜色与缩放拼出地面、墙体和标记。
+        // 生成地面和墙体使用的白色精灵。
         var texture = new Texture2D(4, 4);
         texture.SetPixels(Enumerable.Repeat(Color.white, 16).ToArray());
         texture.Apply();
@@ -75,7 +74,7 @@ public static class DayOneTools
         importer.textureCompression = TextureImporterCompression.Uncompressed;
         importer.SaveAndReimport();
         white = AssetDatabase.LoadAssetAtPath<Sprite>(whitePath);
-        // 使用 URP 2D 无光照材质，让原型可见性不依赖额外灯光配置。
+        // 调用 Shader.Find() 加载无光照着色器。
         spriteMaterial = new Material(Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default"));
         AssetDatabase.CreateAsset(spriteMaterial, Root + "/Art/ArenaUnlit.mat");
         var lineMaterial = new Material(Shader.Find("Sprites/Default"));
@@ -83,19 +82,18 @@ public static class DayOneTools
         var settings = ScriptableObject.CreateInstance<ArenaSettings>();
         AssetDatabase.CreateAsset(settings, Root + "/Config/MovementSettings.asset");
 
-        // 第 8 层专门用于实体障碍；若原工程已占用该层就停止，不覆盖其用途。
+        // 为实体障碍配置 ArenaSolid 图层。
         var tags = new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/TagManager.asset")[0]);
         var layer = tags.FindProperty("layers").GetArrayElementAtIndex(8);
         if (!string.IsNullOrEmpty(layer.stringValue) && layer.stringValue != "ArenaSolid") throw new InvalidOperationException("Layer 8 is already in use.");
         layer.stringValue = "ArenaSolid";
         tags.ApplyModifiedProperties();
 
-        // 真正创建并保存场景物体，不是在运行时临时生成。
-        // 完成后可在 Arena 场景的 Hierarchy 中展开 Environment、Player 和 Arena Systems。
+        // 调用 EditorSceneManager.NewScene() 创建竞技场。
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         environment = new GameObject("Environment").transform;
         Rect("Floor", Vector2.zero, new Vector2(28, 18), new Color(0.16f, 0.21f, 0.22f), -1000);
-        // A restrained grid keeps movement distances and collision tests readable.
+        // 绘制地面网格。
         for (int x = -13; x <= 13; x++) Rect("Grid X " + x, new Vector2(x, 0), new Vector2(0.018f, 18), new Color(0.19f, 0.25f, 0.25f), -990);
         for (int y = -8; y <= 8; y++) Rect("Grid Y " + y, new Vector2(0, y), new Vector2(28, 0.018f), new Color(0.19f, 0.25f, 0.25f), -990);
         Rect("Spawn lane", new Vector2(0, -5), new Vector2(5.3f, 0.04f), new Color(0.3f, 0.65f, 0.57f), -980);
@@ -118,7 +116,7 @@ public static class DayOneTools
         Label("NARROW PASSAGE", new Vector2(-6, -3.4f), 0.045f, new Color(0.57f, 0.68f, 0.64f));
         Label("START", new Vector2(0, -6.4f), 0.065f, new Color(0.42f, 0.86f, 0.71f));
 
-        // 正交相机适合 2D；相机后续由 ArenaCamera 控制，额外挂 URP 相机数据。
+        // 创建正交相机并配置 ArenaCamera 跟随目标。
         var cameraObject = new GameObject("Main Camera");
         cameraObject.tag = "MainCamera";
         var camera = cameraObject.AddComponent<Camera>();
@@ -132,11 +130,11 @@ public static class DayOneTools
         cameraObject.AddComponent<AudioListener>();
         cameraObject.AddComponent<UniversalAdditionalCameraData>();
 
-        // Player 根物体负责碰撞和运动；Neo Visual 子物体负责素材动画和朝向。
+        // 创建玩家根节点和角色显示节点。
         var playerObject = new GameObject("Player");
         playerObject.transform.position = new Vector3(0, -5, 0);
         var body = playerObject.AddComponent<Rigidbody2D>();
-        // 运动学刚体由角色脚本主动控制，墙体阻挡依赖扫掠检测，而非物理解算推开。
+        // 配置运动学刚体和角色碰撞体。
         body.bodyType = RigidbodyType2D.Kinematic;
         body.gravityScale = 0;
         body.constraints = RigidbodyConstraints2D.FreezeRotation;
@@ -146,7 +144,7 @@ public static class DayOneTools
         var player = playerObject.AddComponent<ArenaPlayer>();
         player.settings = settings;
         player.worldCamera = camera;
-        // 实例化原始 Prefab 并修改场景实例，不将修改应用回 Arts 中的源文件。
+        // 调用 PrefabUtility.InstantiatePrefab() 创建角色模型。
         var visual = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Arts/zhujue/neo/neo.prefab"));
         visual.name = "Neo Visual";
         visual.transform.SetParent(playerObject.transform, false);
@@ -168,7 +166,7 @@ public static class DayOneTools
         var follow = cameraObject.AddComponent<ArenaCamera>();
         follow.target = player;
         follow.settings = settings;
-        // 挂载界面与自动检查，并绑定同一个玩家引用；不是创建第二个角色。
+        // 绑定 ArenaHud 和 DayOneVerification 的玩家引用。
         var systems = new GameObject("Arena Systems");
         var hud = systems.AddComponent<ArenaHud>();
         hud.player = player;
@@ -176,7 +174,7 @@ public static class DayOneTools
         verification.player = player;
         verification.hud = hud;
 
-        // 公司名和产品名也会影响 Application.persistentDataPath 的存档目录。
+        // 设置公司名和产品名。
         PlayerSettings.companyName = "LocalPrototype";
         PlayerSettings.productName = "Arena Day One";
         PlayerSettings.defaultScreenWidth = 1280;
@@ -185,7 +183,7 @@ public static class DayOneTools
         PlayerSettings.resizableWindow = true;
         PlayerSettings.runInBackground = true;
         EditorSceneManager.SaveScene(scene, ScenePath);
-        // Arena 设为唯一启用的构建场景，原有场景保留在列表中但不参与本次构建。
+        // 将生成的竞技场设为当前构建中唯一启用的场景。
         EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) }
             .Concat(EditorBuildSettings.scenes.Where(s => s.path != ScenePath).Select(s => new EditorBuildSettingsScene(s.path, false))).ToArray();
         AssetDatabase.SaveAssets();
@@ -199,7 +197,7 @@ public static class DayOneTools
         Debug.Log("DAY1_SCENE_READY " + ScenePath);
     }
 
-    // 创建纯色矩形装饰；默认没有碰撞，实体墙由 Wall 另外添加碰撞体。
+    // 创建指定尺寸和颜色的矩形。
     static GameObject Rect(string name, Vector2 position, Vector2 size, Color color, int order)
     {
         var go = new GameObject(name);
@@ -214,7 +212,7 @@ public static class DayOneTools
         return go;
     }
 
-    // 一面墙由阴影、实体矩形和顶边组成；只有实体矩形属于障碍层并参与碰撞。
+    // 调用 Wall() 生成墙体外观和实体碰撞体。
     static void Wall(string name, Vector2 position, Vector2 size)
     {
         Rect(name + " shadow", position + new Vector2(0.12f, -0.16f), size + Vector2.one * 0.12f, new Color(0.08f, 0.12f, 0.13f), -900);
@@ -224,7 +222,7 @@ public static class DayOneTools
         Rect(name + " rim", position + new Vector2(0, size.y / 2 - 0.06f), new Vector2(size.x, 0.1f), new Color(0.75f, 0.62f, 0.36f), -790);
     }
 
-    // 原素材引用的排序层不一定存在；统一到默认层，保留各 Sprite 的内部排序值。
+    // 统一精灵排序层并保留绘制顺序。
     static void NormalizeArt(GameObject go)
     {
         foreach (var renderer in go.GetComponentsInChildren<SpriteRenderer>(true))
@@ -234,8 +232,8 @@ public static class DayOneTools
         }
     }
 
-    // 放入一个素材实例并按目标宽度等比缩放，再用 SortingGroup 控制整体遮挡。
-    // 可选的箱子碰撞体单独创建，采用近似占地尺寸，不依赖图片透明边缘。
+    // 调用 NormalizeArt() 设置素材排序并按目标宽度缩放。
+    // 为指定素材创建独立碰撞体。
     static void Art(string path, Vector2 position, float width, bool collision)
     {
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
@@ -260,7 +258,7 @@ public static class DayOneTools
         }
     }
 
-    // 创建场景内的文字标记；与屏幕空间的 ArenaHud 界面分开。
+    // 创建场景中的文字标记。
     static void Label(string value, Vector2 position, float size, Color color)
     {
         var go = new GameObject(value);
@@ -275,20 +273,20 @@ public static class DayOneTools
         go.GetComponent<MeshRenderer>().sortingOrder = -950;
     }
 
-    // 构建已经保存的 Arena 场景；修改场景后应先保存，再使用此菜单。
+    // 检查竞技场文件并创建构建目录。
     [MenuItem("Arena/Day One/2 - Build Windows x64")]
     public static void Build()
     {
         if (!File.Exists(ScenePath)) throw new FileNotFoundException("Create Arena scene first.");
         string output = "Builds/DayOne/ArenaDayOne.exe";
         Directory.CreateDirectory(Path.GetDirectoryName(output));
-        // 构建 Windows x64 开发版，并清理构建缓存；便于检查错误，不是正式发布配置。
+        // 调用 BuildPipeline.BuildPlayer() 构建 Windows x64 开发版。
         var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
         {
             scenes = new[] { ScenePath }, locationPathName = output,
             target = BuildTarget.StandaloneWindows64, options = BuildOptions.Development | BuildOptions.CleanBuildCache
         });
-        // 保存构建汇总和警告/错误信息，外部检查可以据此确认构建是否真正成功。
+        // 写入构建结果、警告和错误信息。
         string result = report.summary.result + "\nerrors=" + report.summary.totalErrors + "\nwarnings=" + report.summary.totalWarnings + "\nbytes=" + report.summary.totalSize + "\nseconds=" + report.summary.totalTime.TotalSeconds + "\n" + Path.GetFullPath(output);
         foreach (var step in report.steps)
             foreach (var message in step.messages)

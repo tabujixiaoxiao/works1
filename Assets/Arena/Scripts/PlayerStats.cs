@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// 升级只保存等级；实际属性由基础值和等级计算，不修改共享配置资源。
+// 读取 InventoryManager.UpgradeLevels 计算攻击、生命和移速加成。
 public sealed class PlayerStats : MonoBehaviour
 {
     public static int Level(int kind)
