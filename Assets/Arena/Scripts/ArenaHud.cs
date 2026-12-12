@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using UnityEngine;
 
 namespace ArenaDemo
@@ -20,6 +20,11 @@ namespace ArenaDemo
         {
             QualitySettings.vSyncCount = 0;
             Application.targetFrameRate = 60;
+            if (StressTest.TargetCount > 0)
+            {
+                storageStatus = "STRESS TEST  /  READ ONLY";
+                return;
+            }
             try
             {
                 SqliteVisits = SqliteProbe.Run();
@@ -68,7 +73,7 @@ namespace ArenaDemo
             Fill(new Rect(22, 22, 330, 92), new Color(0.035f, 0.06f, 0.075f, 0.94f));
             Fill(new Rect(22, 22, 4, 92), mint);
             GUI.Label(new Rect(40, 31, 300, 33), "OUTPOST / 01", title);
-            GUI.Label(new Rect(40, 70, 300, 24), "MOVEMENT LAB  -  DAY ONE", small);
+            GUI.Label(new Rect(40, 70, 300, 24), "KILLS: " + (GameManager.Instance != null ? GameManager.Instance.killCount : 0), small);
             Fill(new Rect(w - 280, 22, 258, 92), new Color(0.035f, 0.06f, 0.075f, 0.94f));
             GUI.Label(new Rect(w - 260, 35, 230, 25), "ROLL   " + (player.IsRolling ? "ACTIVE" : player.CooldownRemaining > 0 ? player.CooldownRemaining.ToString("0.0") + "s" : "READY"), text);
             Fill(new Rect(w - 260, 72, 216, 5), new Color(0.2f, 0.27f, 0.28f));
@@ -77,7 +82,8 @@ namespace ArenaDemo
             Fill(new Rect(22, h - 90, w - 44, 68), new Color(0.035f, 0.06f, 0.075f, 0.94f));
             GUI.Label(new Rect(40, h - 81, w - 70, 25), "WASD  Move     MOUSE  Aim     SPACE  Roll     ESC  Pause     R  Reset position", text);
             GUI.Label(new Rect(40, h - 53, w - 70, 22), storageStatus + "    |    " + Mathf.RoundToInt(1f / Mathf.Max(0.001f, frameSeconds)) + " FPS    |    F1 / F2 / F3: 30 / 60 / 120 FPS", small);
-            if (player.Paused)
+            UIInventory inventory = player.Paused ? FindObjectOfType<UIInventory>() : null;
+            if (player.Paused && (inventory == null || !inventory.IsOpen))
             {
                 Fill(new Rect(0, 0, w, h), new Color(0.02f, 0.04f, 0.05f, 0.78f));
                 GUI.Label(new Rect(0, h / 2 - 60, w, 60), "PAUSED", big);

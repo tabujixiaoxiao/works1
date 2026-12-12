@@ -11,6 +11,8 @@ namespace ArenaDemo
         [Header("对局设置")]
         public float matchDuration = 10f; // 3分钟
         private float timeRemaining;
+        public int killCount { get; private set; }
+        public void AddKill() { killCount++; }
         public bool isGameOver = false;
 
         [Header("UI 引用")]
@@ -21,6 +23,7 @@ namespace ArenaDemo
         private void Awake()
         {
             Instance = this;
+            if (StressTest.TargetCount > 0) matchDuration = 600f;
             timeRemaining = matchDuration;
 
             // 开局隐藏胜利和失败文本
@@ -34,7 +37,8 @@ namespace ArenaDemo
             // 🌟 新增：无论是否游戏结束，按 ESC 都可以暂停/恢复（前提是游戏没结束）
             if (!isGameOver && Input.GetKeyDown(KeyCode.Escape))
             {
-                TogglePause();
+                UIInventory inventory = FindObjectOfType<UIInventory>();
+                if (inventory == null || !inventory.IsOpen) TogglePause();
             }
             if (isGameOver)
             {
@@ -109,11 +113,16 @@ namespace ArenaDemo
         }
         public void TogglePause()
         {
-            IsPaused = !IsPaused;
-            Time.timeScale = IsPaused ? 0f : 1f;
+            SetPause(!IsPaused);
 
             // 如果你需要，还可以在这里加一句：如果暂停了，就把玩家脚本禁用
             // 但因为你 TimeScale = 0，玩家代码里的 Update 里如果用 Time.deltaTime 也会停，通常不需要额外禁用
+        }
+        public void SetPause(bool paused)
+        {
+            if (isGameOver) return;
+            IsPaused = paused;
+            Time.timeScale = paused ? 0f : 1f;
         }
         public float GetDifficultyMultiplier()
         {

@@ -27,6 +27,7 @@ namespace ArenaDemo
 
         private float currentHealth;
         private float nextAttackTime = 0f;
+        private float nextDecisionTime;
         private Rigidbody2D rb;
         private Animator animator;
         public GameObject dropPrefab;
@@ -52,6 +53,8 @@ namespace ArenaDemo
 
         private void OnEnable()
         {
+            nextAttackTime = 0f;
+            nextDecisionTime = Time.time + Random.Range(0f, 0.1f);
             damageMultiplier = 1f; // 对象池复用时清除上一次的倍率
             maxHealth = baseMaxHealth;
             moveSpeed = baseMoveSpeed;
@@ -98,7 +101,13 @@ namespace ArenaDemo
 
             // 2. 如果游戏结束、玩家为空、或者自己死了，停止 AI
             //if (GameManager.Instance != null && GameManager.Instance.isGameOver) return;
-            if (playerTransform == null || currentHealth <= 0) return;
+            if (playerTransform == null || currentHealth <= 0 || (GameManager.Instance != null && GameManager.Instance.isGameOver)) return;
+            // 对比测试时，分散怪物决策；速度保持到下次决策，不影响正常移动。
+            if (StressTest.TargetCount > 0 && StressTest.Optimized)
+            {
+                if (Time.time < nextDecisionTime) return;
+                nextDecisionTime = Time.time + 0.1f;
+            }
 
             // 3. 向流场要方向
             Vector2 moveDir = FlowFieldManager.Instance.GetDirection(transform.position);
@@ -134,7 +143,7 @@ namespace ArenaDemo
                                             // 面朝玩家
                 RotateToDirection((playerTransform.position - transform.position).normalized);
                 nextAttackTime = Time.time + enemyAttackCooldown;
-                Debug.Log("【近战怪】咬到玩家！");
+
 
                 // TODO: 扣玩家血，例如：
                 playerTransform.GetComponent<SimplePlayerController>().TakeDamage(meleeDamage);
@@ -165,7 +174,7 @@ namespace ArenaDemo
             if (hasClearShot && distance <= rangedAttackDistance && Time.time >= nextAttackTime)
             {
                 nextAttackTime = Time.time + enemyAttackCooldown;
-                Debug.Log("【远程怪】开枪！");
+
 
                 if (enemyBulletPrefab != null)
                 {
@@ -201,6 +210,7 @@ namespace ArenaDemo
 
         private void Die()
         {
+            if (GameManager.Instance != null) GameManager.Instance.AddKill();
             // 1. 如果有配置掉落物，且数组里确实有东西
             if (dropPrefabs != null && dropPrefabs.Length > 0)
             {

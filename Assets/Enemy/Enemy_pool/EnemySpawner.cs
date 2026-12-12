@@ -22,6 +22,7 @@ namespace ArenaDemo
         public float enemyRadius = 0.5f;
 
         private List<ArenaEnemy> activeEnemies = new List<ArenaEnemy>();
+        public int ActiveEnemyCount => activeEnemies.Count;
         private void Awake()
         {
             // 🌟 在 Awake 里赋值
@@ -30,7 +31,7 @@ namespace ArenaDemo
 
         private void Start()
         {
-            StartCoroutine(SpawnRoutine());
+            if (StressTest.TargetCount == 0) StartCoroutine(SpawnRoutine());
         }
 
         // 当怪物死亡时，由怪物调用此方法，把怪物从存活列表中移除
@@ -74,6 +75,27 @@ namespace ArenaDemo
                     }
                 }
             }
+        }
+
+        // 压测复用原来的怪物和对象池，尽量避开墙与玩家。
+        public bool SpawnStressEnemy()
+        {
+            if (enemyPrefabs == null || enemyPrefabs.Length == 0 || ObjectPoolManager.Instance == null) return false;
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+            for (int i = 0; i < 30; i++)
+            {
+                Vector2 pos = new Vector2(Random.Range(-12f, 12f), Random.Range(-8f, 8f));
+                if (Physics2D.OverlapCircle(pos, enemyRadius, wallMask) != null) continue;
+                if (player != null && ((Vector2)player.transform.position - pos).sqrMagnitude < 4f) continue;
+                GameObject prefab = enemyPrefabs[Random.Range(0, enemyPrefabs.Length)];
+                if (prefab == null) continue;
+                ArenaEnemy enemy = ObjectPoolManager.Instance.Spawn<ArenaEnemy>(prefab, pos, Quaternion.identity);
+                if (enemy == null) continue;
+                enemy.ApplyDifficulty(GameManager.Instance != null ? GameManager.Instance.GetDifficultyMultiplier() : 1f);
+                activeEnemies.Add(enemy);
+                return true;
+            }
+            return false;
         }
 
         private Vector2 GetValidSpawnPosition()

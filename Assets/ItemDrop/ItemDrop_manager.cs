@@ -40,6 +40,13 @@ namespace ArenaDemo
             // 2. 判断撞到的是不是玩家
             if (other.CompareTag("Player"))
             {
+                // 压测保留掉落与回收，测试物品不进入正式背包。
+                if (StressTest.TargetCount > 0)
+                {
+                    isPickedUp = true;
+                    ReturnToPool();
+                    return;
+                }
                 if (InventoryManager.Instance == null) return;
 
                 // 3. 尝试放进背包（注意这里可能需要你补全第三个参数，视你的 InventoryManager 而定）

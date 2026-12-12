@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.Rendering;
 
 namespace ArenaDemo
@@ -25,7 +25,8 @@ namespace ArenaDemo
         public float CooldownRemaining => Mathf.Max(0, nextRollTime - Time.time);
         public Vector2 AimDirection { get; private set; } = Vector2.right;
         public Vector2 Position => body.position;
-        public bool Paused { get; private set; }
+        private bool localPaused;
+        public bool Paused => GameManager.Instance != null ? GameManager.Instance.IsPaused : localPaused;
 
         Rigidbody2D body;
         CircleCollider2D shape;
@@ -63,7 +64,6 @@ namespace ArenaDemo
             }
             if (!TestInput)
             {
-                if (Input.GetKeyDown(KeyCode.Escape)) SetPaused(!Paused);
                 if (Input.GetKeyDown(KeyCode.R) && !Paused) ResetToSpawn();
                 if (Input.GetKeyDown(KeyCode.F1)) Application.targetFrameRate = 30;
                 if (Input.GetKeyDown(KeyCode.F2)) Application.targetFrameRate = 60;
@@ -182,8 +182,9 @@ namespace ArenaDemo
         // 此方法只恢复到正常速度 1，不实现慢动作或多级暂停管理。
         public void SetPaused(bool value)
         {
-            Paused = value;
-            Time.timeScale = value ? 0 : 1;
+            localPaused = value;
+            if (GameManager.Instance != null) GameManager.Instance.SetPause(value);
+            else Time.timeScale = value ? 0 : 1;
             movement = Vector2.zero;
             rollRequested = false;
         }
@@ -204,7 +205,7 @@ namespace ArenaDemo
 
         public void ResetToSpawn() => Teleport(spawn);
         // 退出场景或停用角色时恢复时间，避免编辑器或下一场景保持暂停。
-        void OnDisable() { Time.timeScale = 1; }
+        void OnDisable() { if (GameManager.Instance == null || !GameManager.Instance.isGameOver) Time.timeScale = 1; }
         // 正常试玩失焦自动暂停；自动检查不依赖窗口焦点。
         void OnApplicationFocus(bool focused) { if (!focused && !TestInput) SetPaused(true); }
     }

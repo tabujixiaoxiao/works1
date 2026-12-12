@@ -17,172 +17,131 @@ namespace ArenaDemo
         private int height;
         public Transform playerTransform; // 直接在 Inspector 里把 Player 拖进来
 
-        // 核心数据：距离场（存每个格子离玩家有多远）
-        private int[,] distanceField;
-        // 导航方向（存每个格子该往哪走）
-        private Vector2[,] directionField;
-
-        // 用于 BFS 的队列（复用，避免产生 GC）
-        private Queue<Vector2Int> bfsQueue = new Queue<Vector2Int>();
-
-        // 玩家所在的格子坐标（终点）
-        private Vector2Int playerGridPos = new Vector2Int(-1, -1);
+        // 1×1 的怪物会转身，用半对角线给墙角留出空间。
+        private const float BodyRadius = 0.71f;
+        private bool[,] walkable;
+        private bool[,] reached;
+        private Vector2Int[,] nextCell;
+        private readonly Queue<Vector2Int> queue = new Queue<Vector2Int>();
+        private static readonly Vector2Int[] Steps = {
+            Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right,
+            new Vector2Int(1, 1), new Vector2Int(1, -1),
+            new Vector2Int(-1, 1), new Vector2Int(-1, -1)
+        };
 
         private void Awake()
         {
             if (Instance != null && Instance != this) { Destroy(gameObject); return; }
             Instance = this;
-
             width = Mathf.RoundToInt(gridSize.x);
             height = Mathf.RoundToInt(gridSize.y);
-
-            distanceField = new int[width, height];
-            directionField = new Vector2[width, height];
-
-            // 定时更新流场（每 0.2 秒算一次，不要每帧算！）
-            InvokeRepeating(nameof(UpdateFlowField), 0f, 0.2f);
+            walkable = new bool[width, height];
+            reached = new bool[width, height];
+            nextCell = new Vector2Int[width, height];
         }
 
-        // 由怪物调用：传入怪物位置，获取该往哪走
-        public Vector2 GetDirection(Vector2 worldPosition)
+        private void Start()
         {
-            Vector2Int gridPos = WorldToGrid(worldPosition);
-
-            if (IsInBounds(gridPos) && distanceField[gridPos.x, gridPos.y] != -1)
-            {
-                return directionField[gridPos.x, gridPos.y];
-            }
-            return Vector2.zero; // 墙里或者没路
+            // 竞技场墙体固定，只在开局检测一次。
+            Physics2D.SyncTransforms();
+            for (int x = 0; x < width; x++)
+                for (int y = 0; y < height; y++)
+                    walkable[x, y] = Physics2D.OverlapCircle(Center(new Vector2Int(x, y)), BodyRadius, wallMask) == null;
+            InvokeRepeating(nameof(UpdateFlowField), 0f, 0.2f);
         }
 
         private void UpdateFlowField()
         {
+            System.Array.Clear(reached, 0, reached.Length);
             if (playerTransform == null) return;
+            Vector2 target = playerTransform.position;
+            Vector2Int goal = WorldToGrid(target);
+            // 玩家可以比怪物更贴近墙，选择同侧最近的可走格作为终点。
+            if (!IsOpen(goal) && !FindOpenNeighbor(target, false, out goal)) return;
+            queue.Clear();
+            queue.Enqueue(goal);
+            reached[goal.x, goal.y] = true;
+            nextCell[goal.x, goal.y] = goal;
 
-            // 获取玩家当前的精确世界坐标
-            playerGridPos = WorldToGrid(playerTransform.position);
-
-            // 2. 重置距离场为 -1（-1 代表未探索）
-            for (int x = 0; x < width; x++)
-                for (int y = 0; y < height; y++)
-                    distanceField[x, y] = -1;
-
-            // 3. BFS 广度优先搜索（水波纹扩散）
-            bfsQueue.Clear();
-            bfsQueue.Enqueue(playerGridPos);
-            distanceField[playerGridPos.x, playerGridPos.y] = 0;
-
-            // 四个方向（上下左右）
-            // 八个方向（上下左右 + 四个对角线）
-            Vector2Int[] dirs = {
-            Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right,
-            new Vector2Int(1, 1), new Vector2Int(1, -1),
-            new Vector2Int(-1, 1), new Vector2Int(-1, -1)
-};
-
-            while (bfsQueue.Count > 0)
+            while (queue.Count > 0)
             {
-                Vector2Int current = bfsQueue.Dequeue();
-                int currentDist = distanceField[current.x, current.y];
-
-                foreach (var dir in dirs)
+                Vector2Int cell = queue.Dequeue();
+                foreach (Vector2Int step in Steps)
                 {
-                    Vector2Int next = current + dir;
-
-                    // 如果在网格内、未被探索、且不是墙
-                    if (IsInBounds(next) && distanceField[next.x, next.y] == -1)
-                    {
-                        if (!IsWall(next))
-                        {
-                            distanceField[next.x, next.y] = currentDist + 1;
-                            bfsQueue.Enqueue(next);
-                        }
-                    }
-                }
-            }
-
-            // 4. 根据距离场生成方向场（每个格子指向距离更小的邻居）
-            for (int x = 0; x < width; x++)
-            {
-                for (int y = 0; y < height; y++)
-                {
-                    if (distanceField[x, y] > 0) // 不是墙，且不是玩家所在格
-                    {
-                        Vector2Int current = new Vector2Int(x, y);
-                        Vector2Int bestNext = current;
-                        int bestDist = distanceField[x, y];
-
-                        foreach (var dir in dirs)
-                        {
-                            Vector2Int neighbor = current + dir;
-                            if (IsInBounds(neighbor) && distanceField[neighbor.x, neighbor.y] != -1)
-                            {
-                                if (distanceField[neighbor.x, neighbor.y] < bestDist)
-                                {
-                                    bestDist = distanceField[neighbor.x, neighbor.y];
-                                    bestNext = neighbor;
-                                }
-                            }
-                        }
-
-                        // 算出指向下一个格子的单位向量
-                        if (bestNext != current)
-                        {
-                            directionField[x, y] = ((Vector2)(bestNext - current)).normalized;
-                        }
-                        else
-                        {
-                            directionField[x, y] = Vector2.zero;
-                        }
-                    }
+                    Vector2Int next = cell + step;
+                    if (!IsOpen(next) || reached[next.x, next.y]) continue;
+                    // 斜行时两侧必须同时畅通，避免贴墙抄近路。
+                    if (step.x != 0 && step.y != 0 &&
+                        (!walkable[next.x, cell.y] || !walkable[cell.x, next.y])) continue;
+                    reached[next.x, next.y] = true;
+                    nextCell[next.x, next.y] = cell;
+                    queue.Enqueue(next);
                 }
             }
         }
 
-        // ===== 工具方法 =====
-        private Vector2Int WorldToGrid(Vector2 worldPos)
+        public Vector2 GetDirection(Vector2 position)
         {
-            int x = Mathf.FloorToInt((worldPos.x - originPosition.x) / cellSize);
-            int y = Mathf.FloorToInt((worldPos.y - originPosition.y) / cellSize);
-            return new Vector2Int(x, y);
+            Vector2Int cell = WorldToGrid(position);
+            if (!IsOpen(cell))
+            {
+                // 偶尔会刷在贴墙位置，先走回同侧可达的格子。
+                if (!FindOpenNeighbor(position, true, out Vector2Int exit)) return Vector2.zero;
+                return (Center(exit) - position).normalized;
+            }
+            if (!reached[cell.x, cell.y] || playerTransform == null) return Vector2.zero;
+            Vector2Int next = nextCell[cell.x, cell.y];
+            if (next == cell) return ((Vector2)playerTransform.position - position).normalized;
+            Vector2 center = Center(cell);
+            Vector2 destination = Center(next);
+            // 入弯时先靠近路线中心，避免刚跨格就提前切向墙角。
+            Vector2 axis = (destination - center).normalized;
+            Vector2 offset = position - center;
+            if ((offset - Vector2.Dot(offset, axis) * axis).sqrMagnitude > 0.01f * cellSize * cellSize)
+                return (center - position).normalized;
+            return (destination - position).normalized;
         }
 
-        private bool IsInBounds(Vector2Int gridPos)
+        private bool FindOpenNeighbor(Vector2 position, bool mustBeReached, out Vector2Int result)
         {
-            return gridPos.x >= 0 && gridPos.x < width && gridPos.y >= 0 && gridPos.y < height;
+            Vector2Int cell = WorldToGrid(position);
+            float best = float.PositiveInfinity;
+            result = cell;
+            foreach (Vector2Int step in Steps)
+            {
+                Vector2Int n = cell + step;
+                if (!IsOpen(n) || (mustBeReached && !reached[n.x, n.y])) continue;
+                Vector2 center = Center(n);
+                float distance = (center - position).sqrMagnitude;
+                if (distance >= best || Physics2D.Linecast(position, center, wallMask).collider != null) continue;
+                best = distance;
+                result = n;
+            }
+            return best < float.PositiveInfinity;
         }
 
-        private bool IsWall(Vector2Int gridPos)
+        private bool IsOpen(Vector2Int cell)
         {
-            // 将格子坐标转回世界坐标中心点，做圆形检测
-            Vector2 worldPos = new Vector2(
-                originPosition.x + gridPos.x * cellSize + cellSize / 2,
-                originPosition.y + gridPos.y * cellSize + cellSize / 2
-            );
-            // 如果这个格子中心有墙，就认为是墙
-            return Physics2D.OverlapCircle(worldPos, cellSize * 0.4f, wallMask) != null;
+            return cell.x >= 0 && cell.y >= 0 && cell.x < width && cell.y < height && walkable[cell.x, cell.y];
         }
 
-        // 画线可视化（方便调试）
+        private Vector2Int WorldToGrid(Vector2 position)
+        {
+            return Vector2Int.FloorToInt((position - originPosition) / cellSize);
+        }
+
+        private Vector2 Center(Vector2Int cell)
+        {
+            return originPosition + ((Vector2)cell + Vector2.one * 0.5f) * cellSize;
+        }
+
         private void OnDrawGizmos()
         {
-            if (directionField == null) return;
+            if (reached == null) return;
             Gizmos.color = Color.green;
             for (int x = 0; x < width; x++)
-            {
                 for (int y = 0; y < height; y++)
-                {
-                    if (directionField[x, y] != Vector2.zero)
-                    {
-                        Vector3 center = new Vector3(
-                            originPosition.x + x * cellSize + cellSize / 2,
-                            originPosition.y + y * cellSize + cellSize / 2,
-                            0
-                        );
-                        Gizmos.DrawRay(center, (Vector3)directionField[x, y] * cellSize * 0.5f);
-                    }
-                }
-            }
+                    if (reached[x, y]) Gizmos.DrawLine(Center(new Vector2Int(x, y)), Center(nextCell[x, y]));
         }
     }
 }

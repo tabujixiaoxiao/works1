@@ -44,7 +44,7 @@ public class SimplePlayerController : MonoBehaviour
             return;
         }
         // 1. 检测鼠标左键
-        if (isDead) return;
+        if (isDead || (UnityEngine.EventSystems.EventSystem.current != null && UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject())) return;
         if (Input.GetMouseButton(0) && Time.time >= nextFireTime)
         {
             nextFireTime = Time.time + fireRate;
@@ -81,6 +81,9 @@ public class SimplePlayerController : MonoBehaviour
     public void TakeDamage(float damage)
     {
         if (currentHealth <= 0) return;
+        if (StressTest.TargetCount > 0 && StressTest.ProtectPlayer) return; // 压测保护只在测试模式生效
+        ArenaPlayer arenaPlayer = GetComponent<ArenaPlayer>();
+        if (arenaPlayer != null && arenaPlayer.IsInvincible) return;
 
         currentHealth -= damage;
         currentHealth = Mathf.Max(0, currentHealth); // 防止血量变成负数

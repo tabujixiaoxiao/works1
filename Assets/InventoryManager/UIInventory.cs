@@ -12,6 +12,8 @@ public class UIInventory : MonoBehaviour
     public SimplePlayerController playerController; // 玩家控制器（用来防误触）
 
     private bool isOpen = false;
+    private bool wasPausedBeforeOpen;
+    public bool IsOpen => isOpen;
     private GameObject[] slotUIObjects;
 
     private void Start()
@@ -35,16 +37,16 @@ public class UIInventory : MonoBehaviour
 
     private void Update()
     {
-        // Tab 键开关背包
+        // 背包打开时暂停，关闭后恢复打开前的暂停状态。
+        if (GameManager.Instance != null && GameManager.Instance.isGameOver) return;
         if (Input.GetKeyDown(KeyCode.Tab))
         {
-            Debug.Log(1);
             isOpen = !isOpen;
             inventoryPanel.SetActive(isOpen);
-
             if (GameManager.Instance != null)
             {
-                GameManager.Instance.TogglePause();
+                if (isOpen) { wasPausedBeforeOpen = GameManager.Instance.IsPaused; GameManager.Instance.SetPause(true); }
+                else GameManager.Instance.SetPause(wasPausedBeforeOpen);
             }
         }
     }

@@ -19,12 +19,14 @@ public class InventoryManager : MonoBehaviour
     public event Action OnInventoryChanged;
 
     private string dbPath;
+    private bool testInventory;
     public int[] UpgradeLevels { get; private set; } = new int[3];
     public bool IsReady { get; private set; }
 
     private void Awake()
     {
         Instance = this;
+        testInventory = StressTest.TargetCount > 0 && gameObject.scene.name == "Arena";
         itemIDs = new int[maxSlots];
         itemAmounts = new int[maxSlots];
     }
@@ -34,7 +36,13 @@ public class InventoryManager : MonoBehaviour
         // 数据库路径（测试题指定路径）
         dbPath = "URI=file:" + Path.Combine(Application.persistentDataPath, "Backpack.db");
 
-        CreateTable(); // 建表
+        if (testInventory)
+        {
+            // 使用现有物品和升级等级参加压测；首次没有存档时使用空背包。
+            if (!File.Exists(Path.Combine(Application.persistentDataPath, "Backpack.db"))) { IsReady = true; return; }
+            dbPath += ";Read Only=True;FailIfMissing=True";
+        }
+        else CreateTable();
         LoadInventory(); // 启动时读取
         LoadUpgrades();
         IsReady = true;
@@ -60,7 +68,7 @@ public class InventoryManager : MonoBehaviour
 
     public bool TryAddItem(int id, int amount)
     {
-        if (id <= 0 || amount <= 0) return false;
+        if (testInventory || id <= 0 || amount <= 0) return false;
 
         // 🌟 1. 从数据库读取该物品的配置（解决堆叠上限问题）
         ItemData data = ItemDatabase.Instance != null ? ItemDatabase.Instance.GetItem(id) : null;
@@ -127,6 +135,7 @@ public class InventoryManager : MonoBehaviour
 
     public void SaveInventory()
     {
+        if (testInventory) return;
         using (var conn = new SqliteConnection(dbPath))
         {
             conn.Open();
@@ -190,8 +199,16 @@ public class InventoryManager : MonoBehaviour
             conn.Open();
             using (var cmd = conn.CreateCommand())
             {
-                cmd.CommandText = "CREATE TABLE IF NOT EXISTS Upgrades (Kind INTEGER PRIMARY KEY, Level INTEGER NOT NULL)";
-                cmd.ExecuteNonQuery();
+                if (testInventory)
+                {
+                    cmd.CommandText = "SELECT 1 FROM sqlite_master WHERE type='table' AND name='Upgrades'";
+                    if (cmd.ExecuteScalar() == null) return;
+                }
+                else
+                {
+                    cmd.CommandText = "CREATE TABLE IF NOT EXISTS Upgrades (Kind INTEGER PRIMARY KEY, Level INTEGER NOT NULL)";
+                    cmd.ExecuteNonQuery();
+                }
                 cmd.CommandText = "SELECT Kind, Level FROM Upgrades";
                 using (var reader = cmd.ExecuteReader())
                     while (reader.Read())
@@ -214,6 +231,7 @@ public class InventoryManager : MonoBehaviour
     // 升级与扣材料一次提交，失败时原内存和数据库均保持不变。
     public string TryUpgrade(int kind)
     {
+        if (testInventory) return "压测中不能升级";
         if (!IsReady) return "背包尚未加载";
         if (kind < 0 || kind >= 3) return "升级类型无效";
         if (UpgradeLevels[kind] >= 5) return "已满级";
