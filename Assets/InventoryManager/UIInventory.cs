@@ -53,51 +53,93 @@ public class UIInventory : MonoBehaviour
     // 在 UIInventory.cs 里
     private void RefreshUI()
     {
-        if (InventoryManager.Instance == null) return;
+        // 背包数据或格子尚未准备好时，不刷新。
+        if (InventoryManager.Instance == null || slotUIObjects == null)
+            return;
 
-        for (int i = 0; i < 30; i++)
+        // 空格和有物品时的背景颜色。
+        Color emptyColor = new Color32(153, 145, 163, 255);
+        Color occupiedColor = new Color32(90, 65, 110, 255);
+
+        for (int i = 0; i < slotUIObjects.Length; i++)
         {
             int id = InventoryManager.Instance.GetItemID(i);
             int amount = InventoryManager.Instance.GetItemAmount(i);
 
-            Transform slotTransform = slotUIObjects[i].transform;
+            Transform slot = slotUIObjects[i].transform;
 
-            // 获取子物体组件
-            TextMeshProUGUI nameText = slotTransform.GetChild(0).GetComponent<TextMeshProUGUI>();
-            TextMeshProUGUI amountText = slotTransform.GetChild(1).GetComponent<TextMeshProUGUI>();
+            // 按子物体名称查找，不依赖它们在 Hierarchy 中的顺序。
+            Transform backgroundTransform = slot.Find("Background");
+            Transform iconTransform = slot.Find("icon");
+            Transform countTransform = slot.Find("Count");
+            Transform nameTransform = slot.Find("Name");
 
-            // 🌟 需要获取背景 Image 来显示图标
-            UnityEngine.UI.Image iconImage = slotTransform.GetComponent<UnityEngine.UI.Image>();
-
-            if (id == 0) // 空格子
+            // 如果 Prefab 层级或名称不对，给出明确报错。
+            if (backgroundTransform == null ||
+                iconTransform == null ||
+                countTransform == null ||
+                nameTransform == null)
             {
-                nameText.text = "";
-                amountText.text = "";
-                if (iconImage != null) iconImage.sprite = null; // 清空图标
-                iconImage.color = new Color(1, 1, 1, 0); // 隐藏图标背景
+                Debug.LogError(
+                    "背包格子缺少子物体，请检查 Background、icon、Count、Name。",
+                    slot.gameObject
+                );
+                continue;
             }
-            else
+
+            Image backgroundImage = backgroundTransform.GetComponent<Image>();
+            Image iconImage = iconTransform.GetComponent<Image>();
+            TextMeshProUGUI countText = countTransform.GetComponent<TextMeshProUGUI>();
+            TextMeshProUGUI nameText = nameTransform.GetComponent<TextMeshProUGUI>();
+
+            if (backgroundImage == null ||
+                iconImage == null ||
+                countText == null ||
+                nameText == null)
             {
-                // 🌟 核心：查表！
-                ItemData data = ItemDatabase.Instance.GetItem(id);
+                Debug.LogError(
+                    "背包格子组件缺失：Background 和 icon 需要 Image，" +
+                    "Count 和 Name 需要 TextMeshProUGUI。",
+                    slot.gameObject
+                );
+                continue;
+            }
 
-                if (data != null)
-                {
-                    nameText.text = data.itemName;
-                    amountText.text = amount.ToString();
+            // 默认先按空格处理，避免刷新时残留上一次的图标或文字。
+            backgroundImage.color = emptyColor;
+            iconImage.sprite = null;
+            iconImage.enabled = false;
+            countText.text = "";
+            nameText.text = "";
 
-                    // 🌟 显示图标
-                    if (iconImage != null)
-                    {
-                        iconImage.sprite = data.icon;
-                        iconImage.color = new Color(1, 1, 1, 1); // 显示图标（不透明）
-                    }
-                }
-                else
-                {
-                    nameText.text = "未知(ID:" + id + ")";
-                    amountText.text = amount.ToString();
-                }
+            // ID 为 0 表示空格。
+            if (id == 0)
+                continue;
+
+            // 有物品时换成深紫色背景，并显示数量。
+            backgroundImage.color = occupiedColor;
+            countText.text = amount.ToString();
+
+            // 根据 ID 查询物品名称和图标。
+            ItemDatabase database = ItemDatabase.Instance;
+            ItemData data = database != null ? database.GetItem(id) : null;
+
+            if (data == null)
+            {
+                // 配置不存在时保留 ID，方便排查。
+                nameText.text = "未知 " + id;
+                continue;
+            }
+
+            nameText.text = data.itemName;
+
+            // 有图标才显示 Image，防止空 Sprite 显示白块。
+            if (data.icon != null)
+            {
+                iconImage.sprite = data.icon;
+                iconImage.color = Color.white;
+                iconImage.enabled = true;
+                iconImage.preserveAspect = true;
             }
         }
     }

@@ -37,6 +37,10 @@ namespace ArenaDemo
 
             GameObject objToSpawn;
 
+            // 清除切换场景时已销毁的池内对象。
+            while (poolDict[prefab].Count > 0 && poolDict[prefab].Peek() == null)
+                poolDict[prefab].Dequeue();
+
             if (poolDict[prefab].Count > 0)
             {
                 // 池子有存货，拿出来激活

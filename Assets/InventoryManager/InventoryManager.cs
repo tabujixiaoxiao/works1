@@ -19,6 +19,8 @@ public class InventoryManager : MonoBehaviour
     public event Action OnInventoryChanged;
 
     private string dbPath;
+    public int[] UpgradeLevels { get; private set; } = new int[3];
+    public bool IsReady { get; private set; }
 
     private void Awake()
     {
@@ -34,6 +36,8 @@ public class InventoryManager : MonoBehaviour
 
         CreateTable(); // 建表
         LoadInventory(); // 启动时读取
+        LoadUpgrades();
+        IsReady = true;
     }
 
     private void CreateTable()
@@ -179,8 +183,84 @@ public class InventoryManager : MonoBehaviour
     public int GetItemID(int slotIndex) => itemIDs[slotIndex];
     public int GetItemAmount(int slotIndex) => itemAmounts[slotIndex];
 
+    private void LoadUpgrades()
+    {
+        using (var conn = new SqliteConnection(dbPath))
+        {
+            conn.Open();
+            using (var cmd = conn.CreateCommand())
+            {
+                cmd.CommandText = "CREATE TABLE IF NOT EXISTS Upgrades (Kind INTEGER PRIMARY KEY, Level INTEGER NOT NULL)";
+                cmd.ExecuteNonQuery();
+                cmd.CommandText = "SELECT Kind, Level FROM Upgrades";
+                using (var reader = cmd.ExecuteReader())
+                    while (reader.Read())
+                    {
+                        int kind = reader.GetInt32(0);
+                        if (kind >= 0 && kind < UpgradeLevels.Length)
+                            UpgradeLevels[kind] = Mathf.Clamp(reader.GetInt32(1), 0, 5);
+                    }
+            }
+        }
+    }
+
+    public int CountItem(int id)
+    {
+        int count = 0;
+        for (int i = 0; i < maxSlots; i++) if (itemIDs[i] == id) count += itemAmounts[i];
+        return count;
+    }
+
+    // 升级与扣材料一次提交，失败时原内存和数据库均保持不变。
+    public string TryUpgrade(int kind)
+    {
+        if (!IsReady) return "背包尚未加载";
+        if (kind < 0 || kind >= 3) return "升级类型无效";
+        if (UpgradeLevels[kind] >= 5) return "已满级";
+        int id = kind == 0 ? 4 : kind == 1 ? 1 : 5;
+        if (CountItem(id) < 5) return "材料不足";
+        int[] ids = (int[])itemIDs.Clone();
+        int[] amounts = (int[])itemAmounts.Clone();
+        int remain = 5;
+        for (int i = 0; i < maxSlots && remain > 0; i++)
+        {
+            if (ids[i] != id) continue;
+            int used = Mathf.Min(remain, amounts[i]);
+            amounts[i] -= used; remain -= used;
+            if (amounts[i] == 0) ids[i] = 0;
+        }
+        int level = UpgradeLevels[kind] + 1;
+        try
+        {
+            using (var conn = new SqliteConnection(dbPath))
+            {
+                conn.Open();
+                using (var tx = conn.BeginTransaction())
+                using (var cmd = conn.CreateCommand())
+                {
+                    cmd.Transaction = tx;
+                    cmd.CommandText = "DELETE FROM Inventory";
+                    cmd.ExecuteNonQuery();
+                    for (int i = 0; i < maxSlots; i++)
+                    {
+                        if (ids[i] == 0) continue;
+                        cmd.CommandText = $"INSERT INTO Inventory (SlotIndex, ItemID, Amount, Version) VALUES ({i}, {ids[i]}, {amounts[i]}, 1)";
+                        cmd.ExecuteNonQuery();
+                    }
+                    cmd.CommandText = $"INSERT OR REPLACE INTO Upgrades (Kind, Level) VALUES ({kind}, {level})";
+                    cmd.ExecuteNonQuery();
+                    tx.Commit();
+                }
+            }
+        }
+        catch (Exception e) { Debug.LogError("升级保存失败: " + e); return "保存失败，请重试"; }
+        itemIDs = ids; itemAmounts = amounts; UpgradeLevels[kind] = level;
+        OnInventoryChanged?.Invoke();
+        return "升级成功";
+    }
+
     private void OnApplicationQuit()
     {
-        SaveInventory(); // 退出时自动保存
+        if (IsReady) SaveInventory(); // 读取成功后才保存，避免加载失败时覆盖旧背包
     }
 }

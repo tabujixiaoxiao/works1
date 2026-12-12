@@ -118,7 +118,7 @@ namespace ArenaDemo
                 rollElapsed += step;
                 if (blocked || rollElapsed >= settings.rollDuration - 0.0001f) IsRolling = false;
             }
-            else MoveSafely(movement * (settings.moveSpeed * Time.fixedDeltaTime), true);
+            else MoveSafely(movement * ((settings.moveSpeed + PlayerStats.SpeedBonus) * Time.fixedDeltaTime), true);
         }
 
         // 安全位移：用整个圆形碰撞体扫过预期路径，返回本次位移是否受阻。

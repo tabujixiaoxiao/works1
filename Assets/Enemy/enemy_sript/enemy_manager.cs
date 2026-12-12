@@ -13,6 +13,7 @@ namespace ArenaDemo
         private float baseMaxHealth;
         private float baseMoveSpeed;
         private float baseMeleeDamage;
+        private float damageMultiplier = 1f; // 当前怪物生成时的伤害倍率
 
         [Header("攻击配置")]
         public float meleeDamage = 10f;
@@ -51,6 +52,7 @@ namespace ArenaDemo
 
         private void OnEnable()
         {
+            damageMultiplier = 1f; // 对象池复用时清除上一次的倍率
             maxHealth = baseMaxHealth;
             moveSpeed = baseMoveSpeed;
             meleeDamage = baseMeleeDamage;
@@ -66,6 +68,7 @@ namespace ArenaDemo
         }
         public void ApplyDifficulty(float multiplier)
         {
+            damageMultiplier = multiplier; // 远程攻击与近战使用相同倍率
             maxHealth = baseMaxHealth * multiplier;
             currentHealth = maxHealth; // 血量回满
             moveSpeed = baseMoveSpeed * Mathf.Clamp(multiplier, 1f, 1.5f); // 移速最多涨1.5倍，不然太快了
@@ -168,7 +171,15 @@ namespace ArenaDemo
                 {
                     ArenaBullet bullet = ObjectPoolManager.Instance.Spawn<ArenaBullet>(
                         enemyBulletPrefab, transform.position, Quaternion.identity);
-                    if (bullet != null) bullet.Init(dirToPlayer, true); // true代表是敌人子弹
+                    if (bullet != null)
+                    {
+                        // 从原始预制体取基础伤害，避免对象池复用时重复乘倍率。
+                        ArenaBullet bulletConfig = enemyBulletPrefab.GetComponent<ArenaBullet>();
+                        if (bulletConfig != null)
+                            bullet.damage = bulletConfig.damage * damageMultiplier;
+
+                        bullet.Init(dirToPlayer, true); // true代表是敌人子弹
+                    }
                 }
             }
         }

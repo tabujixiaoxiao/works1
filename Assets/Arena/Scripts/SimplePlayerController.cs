@@ -24,6 +24,17 @@ public class SimplePlayerController : MonoBehaviour
         currentHealth = maxHealth;
         // 游戏开始时，把初始血量通知给 UI
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
+        StartCoroutine(ApplySavedHealth());
+    }
+
+    private System.Collections.IEnumerator ApplySavedHealth()
+    {
+        // 等待场景中的背包从 SQLite 读取升级等级。
+        while (InventoryManager.Instance != null && !InventoryManager.Instance.IsReady)
+            yield return null;
+        maxHealth += PlayerStats.HealthBonus;
+        currentHealth = maxHealth;
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
     }
 
     void Update()
@@ -60,6 +71,12 @@ public class SimplePlayerController : MonoBehaviour
             firePoint.position,
             bulletRotation // 这里改成了计算好的角度
         );
+        if (bullet != null)
+        {
+            // 对象池每次取出时重置玩家伤害，避免重复叠加。
+            ArenaBullet template = bulletPrefab.GetComponent<ArenaBullet>();
+            if (template != null) bullet.damage = template.damage + PlayerStats.AttackBonus;
+        }
     }
     public void TakeDamage(float damage)
     {
